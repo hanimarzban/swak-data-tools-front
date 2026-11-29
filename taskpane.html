@@ -4979,7 +4979,8 @@ async function _excelReadSheet() {
         await ctx.sync();
         const vals = used.values;
         if (!vals || !vals.length) return resolve({headers:[],rows:[]});
-        resolve({headers: vals[0].map(h=>String(h||'')), rows: vals.slice(1)});
+        const rows = vals.slice(1).filter(r => r.some(c => c !== null && c !== '' && c !== undefined));
+        resolve({headers: vals[0].map(h=>String(h||'')), rows});
       } catch(e) { reject(e); }
     });
   });
