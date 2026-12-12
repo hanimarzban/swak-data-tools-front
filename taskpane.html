@@ -44,7 +44,6 @@ mark{background:#F59E0B22;color:#F59E0B;border-radius:2px;padding:0 1px}
 
 <script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
 </head>
-  
 <body>
 
 
@@ -3048,6 +3047,423 @@ function getToolLabel(tool) {
   return (lmap && lmap[lang]) ? lmap[lang] : tool.label;
 }
 
+// ── RESULT TEXT TRANSLATIONS ──────────────────────────────────────────────
+// The Python backend returns result text in Persian (stat labels, notes, errors).
+// Each entry: [persian, en, ar, de, fr, es, zh, ru, hi]   ({} = variable part)
+// Missing language -> English. Persian UI keeps the original text.
+// To add a missing text: copy the line logged in the browser Console
+// ("[SWAK i18n] untranslated backend text") and add an entry below.
+const _RI_LANGS = ['en','ar','de','fr','es','zh','ru','hi'];
+const RESULT_I18N = [
+  ["% تکراری", "% duplicates", "", "", "", "", "", "", ""],
+  ["% حذف شده", "% removed", "% المحذوف", "% entfernt", "% supprimé", "% eliminado", "已删除 %", "% удалено", "% हटाए गए"],
+  ["ANOVA یک‌طرفه", "One-way ANOVA", "", "", "", "", "", "", ""],
+  ["F={} — تفسیر با جدول F", "F={} — interpret using the F table", "", "", "", "", "", "", ""],
+  ["ID تولید شده", "IDs generated", "المعرفات المُنشأة", "Generierte IDs", "ID générés", "ID generados", "已生成ID", "Создано ID", "बनाए गए ID"],
+  ["ID ستون‌ها", "Column IDs", "", "", "", "", "", "", ""],
+  ["JSON باید آرایه‌ای از اشیاء باشد", "JSON must be an array of objects", "", "", "", "", "", "", ""],
+  ["JSON نامعتبر: {}", "Invalid JSON: {}", "", "", "", "", "", "", ""],
+  ["SVM باینری: دقیقاً ۲ کلاس لازم است", "Binary SVM: exactly 2 classes are required", "", "", "", "", "", "", ""],
+  ["URL الزامی است", "URL is required", "", "", "", "", "", "", ""],
+  ["dataset2 JSON نامعتبر: {}", "dataset2 JSON is invalid: {}", "", "", "", "", "", "", ""],
+  ["dataset2 نامعتبر است", "dataset2 is invalid", "", "", "", "", "", "", ""],
+  ["db_path+query یا content الزامی است", "db_path+query or content is required", "", "", "", "", "", "", ""],
+  ["file_path الزامی است", "file_path is required", "", "", "", "", "", "", ""],
+  ["kurtosis اضافی", "Excess kurtosis", "", "", "", "", "", "", ""],
+  ["lookup_table باید JSON معتبر باشد", "lookup_table must be valid JSON", "", "", "", "", "", "", ""],
+  ["pandas لازم است: pip install pandas pyarrow", "pandas is required: pip install pandas pyarrow", "", "", "", "", "", "", ""],
+  ["right_content الزامی است", "right_content is required", "", "", "", "", "", "", ""],
+  ["row_column، col_column، value_column الزامی است", "row_column, col_column and value_column are required", "", "", "", "", "", "", ""],
+  ["sheet_names از JS ارسال می‌شود", "sheet_names is sent from JS", "", "", "", "", "", "", ""],
+  ["{} دقیقه", "{} min", "", "", "", "", "", "", ""],
+  ["{} ماه", "{} months", "", "", "", "", "", "", ""],
+  ["آدرس", "Address", "", "", "", "", "", "", ""],
+  ["آزمون", "Test", "", "", "", "", "", "", ""],
+  ["آزمون فرض", "Hypothesis test", "", "", "", "", "", "", ""],
+  ["آزمون کای‌دو", "Chi-square test", "", "", "", "", "", "", ""],
+  ["آستانه", "Threshold", "العتبة", "Schwellenwert", "Seuil", "Umbral", "阈值", "Порог", "सीमा"],
+  ["آستانه (5%)", "Threshold (5%)", "", "", "", "", "", "", ""],
+  ["آمار", "Statistics", "الإحصائيات", "Statistiken", "Statistiques", "Estadísticas", "统计", "Статистика", "आँकड़े"],
+  ["آمار توصیفی", "Descriptive statistics", "", "", "", "", "", "", ""],
+  ["آماره", "Statistic", "", "", "", "", "", "", ""],
+  ["آنومالی", "Anomalies", "", "", "", "", "", "", ""],
+  ["آنومالی یافت شده", "Anomalies found", "", "", "", "", "", "", ""],
+  ["آیتم‌های مکرر", "Frequent items", "", "", "", "", "", "", ""],
+  ["ابزار", "Tool", "", "", "", "", "", "", ""],
+  ["ابزار ناشناخته: {}", "Unknown tool: {}", "أداة غير معروفة: {}", "Unbekanntes Tool: {}", "Outil inconnu : {}", "Herramienta desconocida: {}", "未知工具：{}", "Неизвестный инструмент: {}", "अज्ञात टूल: {}"],
+  ["اجرای بعدی", "Next run", "", "", "", "", "", "", ""],
+  ["احتمال استقلال", "Probability of independence", "", "", "", "", "", "", ""],
+  ["استانداردسازی Z-score", "Z-score standardization", "", "", "", "", "", "", ""],
+  ["استخراج موفق", "Successfully extracted", "تم الاستخراج بنجاح", "Erfolgreich extrahiert", "Extraction réussie", "Extraídos correctamente", "提取成功", "Успешно извлечено", "सफलतापूर्वक निकाला गया"],
+  ["استراتژی", "Strategy", "الاستراتيجية", "Strategie", "Stratégie", "Estrategia", "策略", "Стратегия", "रणनीति"],
+  ["استنتاج Schema", "Schema inference", "", "", "", "", "", "", ""],
+  ["اسناد", "Documents", "", "", "", "", "", "", ""],
+  ["اطمینان", "Confidence", "", "", "", "", "", "", ""],
+  ["افتضاح", "Terrible", "", "", "", "", "", "", ""],
+  ["افزودن ایندکس", "Add index", "", "", "", "", "", "", ""],
+  ["افزودن فیلتر", "Add filter", "", "", "", "", "", "", ""],
+  ["الگو", "Pattern", "النمط", "Muster", "Motif", "Patrón", "模式", "Шаблон", "पैटर्न"],
+  ["الگوریتم", "Algorithm", "الخوارزمية", "Algorithmus", "Algorithme", "Algoritmo", "算法", "Алгоритм", "एल्गोरिथम"],
+  ["الگوی Regex نامعتبر: {}", "Invalid regex pattern: {}", "", "", "", "", "", "", ""],
+  ["امتیاز کلی", "Overall score", "", "", "", "", "", "", ""],
+  ["امتیاز کیفیت داده", "Data quality score", "", "", "", "", "", "", ""],
+  ["انتخاب ستون", "Select columns", "", "", "", "", "", "", ""],
+  ["انتخاب شده", "Selected", "", "", "", "", "", "", ""],
+  ["انتخاب ویژگی", "Feature selection", "", "", "", "", "", "", ""],
+  ["انحراف معیار", "Standard deviation", "الانحراف المعياري", "Standardabweichung", "Écart-type", "Desviación estándar", "标准差", "Стандартное отклонение", "मानक विचलन"],
+  ["اندازه fold", "Fold size", "", "", "", "", "", "", ""],
+  ["اندازه خوشه‌ها", "Cluster sizes", "", "", "", "", "", "", ""],
+  ["اهمیت ویژگی‌ها", "Feature importance", "", "", "", "", "", "", ""],
+  ["بازه", "Range", "", "", "", "", "", "", ""],
+  ["بازه زمانی", "Time range", "", "", "", "", "", "", ""],
+  ["باقیمانده", "Remaining", "المتبقي", "Verbleibend", "Restant", "Restante", "剩余", "Осталось", "शेष"],
+  ["بالاترین", "Highest", "", "", "", "", "", "", ""],
+  ["بد", "Bad", "", "", "", "", "", "", ""],
+  ["بدون تغییر", "Unchanged", "", "", "", "", "", "", ""],
+  ["بدون پسورد", "No password", "", "", "", "", "", "", ""],
+  ["بدون گروه", "No group", "", "", "", "", "", "", ""],
+  ["برای n > 500 از K-Means استفاده کنید", "Use K-Means for n > 500", "", "", "", "", "", "", ""],
+  ["بله", "Yes", "نعم", "Ja", "Oui", "Sí", "是", "Да", "हाँ"],
+  ["بهترین", "Best", "", "", "", "", "", "", ""],
+  ["بیننینگ", "Binning", "", "", "", "", "", "", ""],
+  ["تابع", "Function", "الدالة", "Funktion", "Fonction", "Función", "函数", "Функция", "फ़ंक्शन"],
+  ["تجمیع", "Aggregation", "", "", "", "", "", "", ""],
+  ["تحلیل Cardinality", "Cardinality analysis", "", "", "", "", "", "", ""],
+  ["تحلیل مقادیر خالی", "Missing values analysis", "", "", "", "", "", "", ""],
+  ["تحلیل پارتو", "Pareto analysis", "", "", "", "", "", "", ""],
+  ["تحلیل کوهورت", "Cohort analysis", "", "", "", "", "", "", ""],
+  ["تراکنش‌ها", "Transactions", "", "", "", "", "", "", ""],
+  ["ترتیب ستون‌ها", "Column order", "", "", "", "", "", "", ""],
+  ["تشخیص فصلی", "Seasonality detection", "", "", "", "", "", "", ""],
+  ["تشخیص نقطه تغییر", "Change point detection", "", "", "", "", "", "", ""],
+  ["تشخیص نوع داده", "Data type detection", "", "", "", "", "", "", ""],
+  ["تطبیق یافته", "Matched", "تمت المطابقة", "Übereinstimmend", "Correspondances", "Coincidencias", "已匹配", "Совпало", "मेल खाया"],
+  ["تعداد bin", "Number of bins", "", "", "", "", "", "", ""],
+  ["تغییر", "Changes", "التغييرات", "Änderungen", "Modifications", "Cambios", "更改数", "Изменения", "बदलाव"],
+  ["تغییر نام ستون", "Rename column", "", "", "", "", "", "", ""],
+  ["تغییر یافته", "Changed", "تم تغييره", "Geändert", "Modifié", "Modificado", "已更改", "Изменено", "बदला गया"],
+  ["تفاوت", "Difference", "الفرق", "Differenz", "Différence", "Diferencia", "差异", "Разница", "अंतर"],
+  ["تفاوت معنادار", "Significant difference", "", "", "", "", "", "", ""],
+  ["تفاوت معنادار نیست", "No significant difference", "", "", "", "", "", "", ""],
+  ["تفسیر", "Interpretation", "", "", "", "", "", "", ""],
+  ["تقسیم Train/Test", "Train/Test split", "", "", "", "", "", "", ""],
+  ["تمام قالب‌بندی‌های اضافی حذف شدند", "All extra formatting was removed", "", "", "", "", "", "", ""],
+  ["تنظیم شد", "Applied", "", "", "", "", "", "", ""],
+  ["توزیع", "Distribution", "", "", "", "", "", "", ""],
+  ["توزیع {}", "Distribution {}", "", "", "", "", "", "", ""],
+  ["توزیع نرمال است", "Distribution is normal", "", "", "", "", "", "", ""],
+  ["توزیع نرمال نیست", "Distribution is not normal", "", "", "", "", "", "", ""],
+  ["توزیع پشتیبانی نمی‌شود", "Distribution not supported", "", "", "", "", "", "", ""],
+  ["توضیح", "Description", "", "", "", "", "", "", ""],
+  ["تکرار Bootstrap", "Bootstrap iterations", "", "", "", "", "", "", ""],
+  ["تکراری", "Duplicates", "المكررات", "Duplikate", "Doublons", "Duplicados", "重复项", "Дубликаты", "डुप्लिकेट"],
+  ["تکراری حذف شده", "Duplicates removed", "المكررات المحذوفة", "Entfernte Duplikate", "Doublons supprimés", "Duplicados eliminados", "已删除重复项", "Удалено дубликатов", "हटाए गए डुप्लिकेट"],
+  ["تگ <{}> یافت نشد", "Tag <{}> not found", "", "", "", "", "", "", ""],
+  ["تگ ردیف", "Row tag", "", "", "", "", "", "", ""],
+  ["ثابت کردن ردیف/ستون", "Freeze rows/columns", "", "", "", "", "", "", ""],
+  ["جابجایی (Transpose)", "Transpose", "", "", "", "", "", "", ""],
+  ["جایگزین", "Replacement", "البديل", "Ersetzung", "Remplacement", "Reemplazo", "替换为", "Замена", "प्रतिस्थापन"],
+  ["جداکننده", "Delimiter", "الفاصل", "Trennzeichen", "Séparateur", "Delimitador", "分隔符", "Разделитель", "सीमांकक"],
+  ["جدول HTML یافت نشد", "HTML table not found", "", "", "", "", "", "", ""],
+  ["جدول متقاطع", "Cross-tab", "", "", "", "", "", "", ""],
+  ["جستجو", "Search", "البحث", "Suche", "Recherche", "Búsqueda", "查找", "Поиск", "खोज"],
+  ["جهت", "Direction", "", "", "", "", "", "", ""],
+  ["حاشیه خطا", "Margin of error", "", "", "", "", "", "", ""],
+  ["حباب‌ها", "Bubbles", "", "", "", "", "", "", ""],
+  ["حجم نمونه", "Sample size", "", "", "", "", "", "", ""],
+  ["حجم نمونه (تصحیح شده)", "Sample size (corrected)", "", "", "", "", "", "", ""],
+  ["حجم نمونه (نامحدود)", "Sample size (infinite population)", "", "", "", "", "", "", ""],
+  ["حداقل {} داده لازم است", "At least {} data points are required", "", "", "", "", "", "", ""],
+  ["حداقل ۲ داده لازم است", "At least 2 data points are required", "", "", "", "", "", "", ""],
+  ["حداقل ۲ گروه لازم است", "At least 2 groups are required", "", "", "", "", "", "", ""],
+  ["حذف ستون", "Remove column", "", "", "", "", "", "", ""],
+  ["حذف شد", "Removed", "تم الحذف", "Entfernt", "Supprimé", "Eliminado", "已删除", "Удалено", "हटाया गया"],
+  ["حذف شده", "Removed", "المحذوف", "Entfernt", "Supprimé", "Eliminado", "已删除", "Удалено", "हटाए गए"],
+  ["خالی", "Empty", "", "", "", "", "", "", ""],
+  ["خطا", "Errors", "الأخطاء", "Fehler", "Erreurs", "Errores", "错误数", "Ошибки", "त्रुटियाँ"],
+  ["خطا یافت شده", "Errors found", "الأخطاء المكتشفة", "Gefundene Fehler", "Erreurs trouvées", "Errores encontrados", "发现的错误", "Найдено ошибок", "मिली त्रुटियाँ"],
+  ["خطای استاندارد", "Standard error", "", "", "", "", "", "", ""],
+  ["خلاصه شیت", "Sheet summary", "", "", "", "", "", "", ""],
+  ["خنثی", "Neutral", "محايد", "Neutral", "Neutre", "Neutro", "中性", "Нейтральный", "तटस्थ"],
+  ["خواندن Parquet ناموفق: {}", "Failed to read Parquet: {}", "", "", "", "", "", "", ""],
+  ["خواندن فایل ناموفق: {}", "Failed to read file: {}", "", "", "", "", "", "", ""],
+  ["خوب", "Good", "", "", "", "", "", "", ""],
+  ["خوشه‌ها", "Clusters", "العناقيد", "Cluster", "Clusters", "Clústeres", "聚类数", "Кластеры", "क्लस्टर"],
+  ["خیر", "No", "لا", "Nein", "Non", "No", "否", "Нет", "नहीं"],
+  ["داده راست خالی است", "Right data is empty", "", "", "", "", "", "", ""],
+  ["داده عددی یافت نشد", "No numeric data found", "لم يتم العثور على بيانات رقمية", "Keine numerischen Daten gefunden", "Aucune donnée numérique trouvée", "No se encontraron datos numéricos", "未找到数值数据", "Числовые данные не найдены", "कोई संख्यात्मक डेटा नहीं मिला"],
+  ["داده کافی نیست (n={}, p={})", "Not enough data (n={}, p={})", "", "", "", "", "", "", ""],
+  ["داده کمتر از k={} است", "Fewer data points than k={}", "", "", "", "", "", "", ""],
+  ["داده‌ای دریافت نشد — شیت را در JS بخوانید", "No data received — read the sheet in JS", "", "", "", "", "", "", ""],
+  ["داده‌های survival یافت نشد", "Survival data not found", "", "", "", "", "", "", ""],
+  ["درجه", "Degree", "", "", "", "", "", "", ""],
+  ["درخت‌ها", "Trees", "", "", "", "", "", "", ""],
+  ["دریافت API ناموفق: {}", "API request failed: {}", "", "", "", "", "", "", ""],
+  ["دریافت صفحه ناموفق: {}", "Failed to fetch page: {}", "", "", "", "", "", "", ""],
+  ["دسته", "Category", "الفئة", "Kategorie", "Catégorie", "Categoría", "类别", "Категория", "श्रेणी"],
+  ["دسته‌ها", "Categories", "", "", "", "", "", "", ""],
+  ["دسته‌های حیاتی (80%)", "Vital categories (80%)", "", "", "", "", "", "", ""],
+  ["دستورالعمل", "Instructions", "", "", "", "", "", "", ""],
+  ["دقت", "Accuracy", "الدقة", "Genauigkeit", "Précision", "Precisión", "准确率", "Точность", "सटीकता"],
+  ["دقت (LOO)", "Accuracy (LOO)", "", "", "", "", "", "", ""],
+  ["دوره", "Period", "", "", "", "", "", "", ""],
+  ["رتبه", "Rank", "", "", "", "", "", "", ""],
+  ["رد H₀", "Reject H₀", "", "", "", "", "", "", ""],
+  ["رد نشد H₀", "Fail to reject H₀", "", "", "", "", "", "", ""],
+  ["ردیف", "Rows", "الصفوف", "Zeilen", "Lignes", "Filas", "行数", "Строки", "पंक्तियाँ"],
+  ["ردیف اصلی", "Original rows", "الصفوف الأصلية", "Ursprüngliche Zeilen", "Lignes d'origine", "Filas originales", "原始行数", "Исходные строки", "मूल पंक्तियाँ"],
+  ["ردیف باقیمانده", "Remaining rows", "الصفوف المتبقية", "Verbleibende Zeilen", "Lignes restantes", "Filas restantes", "剩余行数", "Оставшиеся строки", "शेष पंक्तियाँ"],
+  ["ردیف تکراری", "Duplicate rows", "الصفوف المكررة", "Doppelte Zeilen", "Lignes en double", "Filas duplicadas", "重复行", "Повторяющиеся строки", "डुप्लिकेट पंक्तियाँ"],
+  ["ردیف جدول یافت نشد", "No table rows found", "", "", "", "", "", "", ""],
+  ["ردیف جدید", "New rows", "", "", "", "", "", "", ""],
+  ["ردیف خروجی", "Output rows", "صفوف الإخراج", "Ausgabezeilen", "Lignes de sortie", "Filas de salida", "输出行数", "Выходные строки", "आउटपुट पंक्तियाँ"],
+  ["ردیف نهایی", "Final rows", "الصفوف النهائية", "Endgültige Zeilen", "Lignes finales", "Filas finales", "最终行数", "Итоговые строки", "अंतिम पंक्तियाँ"],
+  ["ردیف وارد شده", "Rows imported", "", "", "", "", "", "", ""],
+  ["ردیف‌های راست", "Right rows", "", "", "", "", "", "", ""],
+  ["ردیف‌های چپ", "Left rows", "", "", "", "", "", "", ""],
+  ["روش", "Method", "الطريقة", "Methode", "Méthode", "Método", "方法", "Метод", "विधि"],
+  ["رویداد", "Events", "", "", "", "", "", "", ""],
+  ["رگرسیون خطی ساده", "Simple linear regression", "", "", "", "", "", "", ""],
+  ["رگرسیون چندگانه", "Multiple regression", "", "", "", "", "", "", ""],
+  ["زمان‌بندی تازه‌سازی", "Refresh schedule", "", "", "", "", "", "", ""],
+  ["سانسور", "Censored", "", "", "", "", "", "", ""],
+  ["سایر", "Other", "", "", "", "", "", "", ""],
+  ["ستون", "Columns", "الأعمدة", "Spalten", "Colonnes", "Columnas", "列数", "Столбцы", "स्तंभ"],
+  ["ستون \"{}\" یافت نشد", "Column \"{}\" not found", "العمود \"{}\" غير موجود", "Spalte \"{}\" nicht gefunden", "Colonne « {} » introuvable", "Columna \"{}\" no encontrada", "未找到列“{}”", "Столбец «{}» не найден", "कॉलम \"{}\" नहीं मिला"],
+  ["ستون ID/Key", "ID/Key column", "", "", "", "", "", "", ""],
+  ["ستون اصلی", "Original column", "", "", "", "", "", "", ""],
+  ["ستون انتخابی", "Selected column", "", "", "", "", "", "", ""],
+  ["ستون بحرانی", "Critical column", "", "", "", "", "", "", ""],
+  ["ستون تحلیل شده", "Analyzed column", "", "", "", "", "", "", ""],
+  ["ستون ثابت", "Constant columns", "الأعمدة الثابتة", "Konstante Spalten", "Colonnes constantes", "Columnas constantes", "常量列", "Постоянные столбцы", "स्थिर स्तंभ"],
+  ["ستون جدید", "New column", "عمود جديد", "Neue Spalte", "Nouvelle colonne", "Nueva columna", "新列", "Новый столбец", "नया स्तंभ"],
+  ["ستون حذف شده", "Removed column", "", "", "", "", "", "", ""],
+  ["ستون ۱", "Column 1", "العمود 1", "Spalte 1", "Colonne 1", "Columna 1", "第1列", "Столбец 1", "स्तंभ 1"],
+  ["ستون ۲", "Column 2", "العمود 2", "Spalte 2", "Colonne 2", "Columna 2", "第2列", "Столбец 2", "स्तंभ 2"],
+  ["ستون‌ها", "Columns", "الأعمدة", "Spalten", "Colonnes", "Columnas", "列数", "Столбцы", "स्तंभ"],
+  ["ستون‌های pivot", "Pivot columns", "", "", "", "", "", "", ""],
+  ["ستون‌های تحلیل", "Analysis columns", "", "", "", "", "", "", ""],
+  ["ستون‌های ثابت: {}", "Constant columns: {}", "الأعمدة الثابتة: {}", "Konstante Spalten: {}", "Colonnes constantes : {}", "Columnas constantes: {}", "常量列：{}", "Постоянные столбцы: {}", "स्थिर स्तंभ: {}"],
+  ["ستون‌های راست", "Right columns", "", "", "", "", "", "", ""],
+  ["ستون‌های مشترک", "Common columns", "", "", "", "", "", "", ""],
+  ["ستون‌های چپ", "Left columns", "", "", "", "", "", "", ""],
+  ["سری‌ها", "Series", "", "", "", "", "", "", ""],
+  ["سطح اطمینان", "Confidence level", "مستوى الثقة", "Konfidenzniveau", "Niveau de confiance", "Nivel de confianza", "置信水平", "Уровень доверия", "विश्वास स्तर"],
+  ["سلول پر شده", "Cells filled", "الخلايا المعبأة", "Gefüllte Zellen", "Cellules remplies", "Celdas rellenadas", "已填充单元格", "Заполнено ячеек", "भरी गई सेल"],
+  ["شاخص فصلی (period={})", "Seasonal index (period={})", "", "", "", "", "", "", ""],
+  ["شباهت متن ({})", "Text similarity ({})", "", "", "", "", "", "", ""],
+  ["شرط", "Condition", "الشرط", "Bedingung", "Condition", "Condición", "条件", "Условие", "शर्त"],
+  ["شرط‌ها", "Conditions", "الشروط", "Bedingungen", "Conditions", "Condiciones", "条件数", "Условия", "शर्तें"],
+  ["شروع", "Start", "البداية", "Start", "Début", "Inicio", "起始", "Начало", "प्रारंभ"],
+  ["شیت‌ها", "Sheets", "", "", "", "", "", "", ""],
+  ["صحیح", "True", "", "", "", "", "", "", ""],
+  ["صعودی", "Ascending", "", "", "", "", "", "", ""],
+  ["ضعیف", "Poor", "", "", "", "", "", "", ""],
+  ["عالی", "Excellent", "", "", "", "", "", "", ""],
+  ["عبارت", "Expression", "التعبير", "Ausdruck", "Expression", "Expresión", "表达式", "Выражение", "व्यंजक"],
+  ["عبارت شرطی الزامی است", "Conditional expression is required", "", "", "", "", "", "", ""],
+  ["عددی", "Numeric", "", "", "", "", "", "", ""],
+  ["عملیات", "Operation", "العملية", "Operation", "Opération", "Operación", "操作", "Операция", "ऑपरेशन"],
+  ["غیرفعال", "Disabled", "", "", "", "", "", "", ""],
+  ["فاصله", "Interval", "", "", "", "", "", "", ""],
+  ["فاصله اطمینان", "Confidence interval", "", "", "", "", "", "", ""],
+  ["فایل CSV خالی است", "CSV file is empty", "", "", "", "", "", "", ""],
+  ["فرمت", "Format", "التنسيق", "Format", "Format", "Formato", "格式", "Формат", "प्रारूप"],
+  ["فرمت‌بندی خودکار ({})", "Auto-format ({})", "", "", "", "", "", "", ""],
+  ["فرمول", "Formula", "", "", "", "", "", "", ""],
+  ["فرمول الزامی است", "Formula is required", "", "", "", "", "", "", ""],
+  ["فرمول‌های دسته‌جمعی", "Batch formulas", "", "", "", "", "", "", ""],
+  ["فعال", "Enabled", "", "", "", "", "", "", ""],
+  ["فقط HTTP/HTTPS مجاز است", "Only HTTP/HTTPS is allowed", "", "", "", "", "", "", ""],
+  ["فقط راست", "Right only", "", "", "", "", "", "", ""],
+  ["فقط چپ", "Left only", "", "", "", "", "", "", ""],
+  ["فهرست مطالب", "Table of contents", "", "", "", "", "", "", ""],
+  ["فهرست مطالب Workbook", "Workbook table of contents", "", "", "", "", "", "", ""],
+  ["قانون", "Rule", "", "", "", "", "", "", ""],
+  ["قانون 80/20", "80/20 rule", "", "", "", "", "", "", ""],
+  ["قوانین انجمنی", "Association rules", "", "", "", "", "", "", ""],
+  ["قوانین یافت شده", "Rules found", "", "", "", "", "", "", ""],
+  ["لینک معتبر", "Valid links", "", "", "", "", "", "", ""],
+  ["لینک‌ها", "Links", "", "", "", "", "", "", ""],
+  ["مؤلفه‌ها", "Components", "", "", "", "", "", "", ""],
+  ["ماتریس همبستگی ({})", "Correlation matrix ({})", "", "", "", "", "", "", ""],
+  ["ماتریس کوواریانس", "Covariance matrix", "", "", "", "", "", "", ""],
+  ["متغیر وابسته", "Dependent variable", "", "", "", "", "", "", ""],
+  ["متغیرهای مستقل", "Independent variables", "", "", "", "", "", "", ""],
+  ["متن", "Text", "النص", "Text", "Texte", "Texto", "文本", "Текст", "पाठ"],
+  ["متنی", "Text", "", "", "", "", "", "", ""],
+  ["متوسط", "Moderate", "", "", "", "", "", "", ""],
+  ["مثبت", "Positive", "إيجابي", "Positiv", "Positif", "Positivo", "正面", "Положительный", "सकारात्मक"],
+  ["مجموع", "Sum", "", "", "", "", "", "", ""],
+  ["محافظت از شیت", "Sheet protection", "", "", "", "", "", "", ""],
+  ["محتوا خالی است", "Content is empty", "", "", "", "", "", "", ""],
+  ["محتوای CSV الزامی است (content یا file_path)", "CSV content is required (content or file_path)", "", "", "", "", "", "", ""],
+  ["محتوای JSON الزامی است", "JSON content is required", "", "", "", "", "", "", ""],
+  ["محتوای XML الزامی است", "XML content is required", "", "", "", "", "", "", ""],
+  ["محتوای clipboard الزامی است", "Clipboard content is required", "", "", "", "", "", "", ""],
+  ["محدوده", "Range", "", "", "", "", "", "", ""],
+  ["محدوده نام‌گذاری شده", "Named range", "", "", "", "", "", "", ""],
+  ["محور", "Axes", "", "", "", "", "", "", ""],
+  ["محور X", "X axis", "", "", "", "", "", "", ""],
+  ["مراحل", "Steps", "", "", "", "", "", "", ""],
+  ["مرتب‌سازی", "Sort", "", "", "", "", "", "", ""],
+  ["مشترک", "Common", "", "", "", "", "", "", ""],
+  ["معادله", "Equation", "", "", "", "", "", "", ""],
+  ["معتبر", "Valid", "صالح", "Gültig", "Valide", "Válido", "有效", "Допустимо", "मान्य"],
+  ["مقادیر", "Values", "القيم", "Werte", "Valeurs", "Valores", "值", "Значения", "मान"],
+  ["مقادیر یکتا", "Unique values", "القيم الفريدة", "Eindeutige Werte", "Valeurs uniques", "Valores únicos", "唯一值", "Уникальные значения", "अद्वितीय मान"],
+  ["مقایسه", "Comparison", "", "", "", "", "", "", ""],
+  ["مقایسه Dataset", "Dataset comparison", "", "", "", "", "", "", ""],
+  ["مقدار", "Value", "القيمة", "Wert", "Valeur", "Valor", "值", "Значение", "मान"],
+  ["مقدار ستون‌ها", "Column values", "", "", "", "", "", "", ""],
+  ["مقدار عددی یافت نشد", "No numeric values found", "لم يتم العثور على قيم رقمية", "Keine numerischen Werte gefunden", "Aucune valeur numérique trouvée", "No se encontraron valores numéricos", "未找到数值", "Числовые значения не найдены", "कोई संख्यात्मक मान नहीं मिला"],
+  ["مقدار مشاهده شده", "Observed value", "", "", "", "", "", "", ""],
+  ["مقدار نامعتبر", "Invalid value", "", "", "", "", "", "", ""],
+  ["مقدار پیش‌فرض", "Default value", "", "", "", "", "", "", ""],
+  ["منطق", "Logic", "المنطق", "Logik", "Logique", "Lógica", "逻辑", "Логика", "तर्क"],
+  ["منفی", "Negative", "سلبي", "Negativ", "Négatif", "Negativo", "负面", "Отрицательный", "नकारात्मक"],
+  ["مهم‌ترین ویژگی", "Most important feature", "", "", "", "", "", "", ""],
+  ["موفق", "Successful", "ناجح", "Erfolgreich", "Réussi", "Exitoso", "成功", "Успешно", "सफल"],
+  ["میانگین", "Mean", "المتوسط", "Mittelwert", "Moyenne", "Media", "均值", "Среднее", "माध्य"],
+  ["میانگین شباهت", "Average similarity", "", "", "", "", "", "", ""],
+  ["میانگین نمونه", "Sample mean", "", "", "", "", "", "", ""],
+  ["میانگین ۱", "Mean 1", "", "", "", "", "", "", ""],
+  ["میانگین ۲", "Mean 2", "", "", "", "", "", "", ""],
+  ["نادرست", "False", "", "", "", "", "", "", ""],
+  ["نام", "Name", "الاسم", "Name", "Nom", "Nombre", "名称", "Имя", "नाम"],
+  ["نام شیت‌ها از Office.js باید ارسال شود", "Sheet names must be sent from Office.js", "", "", "", "", "", "", ""],
+  ["نامعتبر", "Invalid", "غير صالح", "Ungültig", "Invalide", "Inválido", "无效", "Недопустимо", "अमान्य"],
+  ["نامنطبق", "Unmatched", "غير مطابق", "Nicht übereinstimmend", "Sans correspondance", "Sin coincidencia", "未匹配", "Не совпало", "मेल नहीं खाया"],
+  ["ناموفق", "Failed", "فاشل", "Fehlgeschlagen", "Échec", "Fallido", "失败", "Неудачно", "विफल"],
+  ["نتطبق", "Unmatched", "غير مطابق", "Nicht übereinstimmend", "Sans correspondance", "Sin coincidencia", "未匹配", "Не совпало", "मेल नहीं खाया"],
+  ["نتیجه", "Result", "النتيجة", "Ergebnis", "Résultat", "Resultado", "结果", "Результат", "परिणाम"],
+  ["نرخ", "Rate", "المعدل", "Rate", "Taux", "Tasa", "比率", "Курс", "दर"],
+  ["نرخ تبدیل", "Conversion rate", "", "", "", "", "", "", ""],
+  ["نرمال", "Normal", "", "", "", "", "", "", ""],
+  ["نرمال‌سازی", "Normalization", "", "", "", "", "", "", ""],
+  ["نرمال‌سازی Min-Max", "Min-Max normalization", "", "", "", "", "", "", ""],
+  ["نسبت test", "Test ratio", "", "", "", "", "", "", ""],
+  ["نقاط", "Points", "", "", "", "", "", "", ""],
+  ["نقاط داده", "Data points", "", "", "", "", "", "", ""],
+  ["نقض", "Violations", "المخالفات", "Verstöße", "Violations", "Infracciones", "违规数", "Нарушения", "उल्लंघन"],
+  ["نقطه یافت شده", "Points found", "", "", "", "", "", "", ""],
+  ["نمونه", "Sample", "العينة", "Stichprobe", "Échantillon", "Muestra", "样本", "Выборка", "नमूना"],
+  ["نوع", "Type", "النوع", "Typ", "Type", "Tipo", "类型", "Тип", "प्रकार"],
+  ["نوع آزمون پشتیبانی نمی‌شود", "Test type not supported", "", "", "", "", "", "", ""],
+  ["نوع هدف", "Target type", "النوع المستهدف", "Zieltyp", "Type cible", "Tipo de destino", "目标类型", "Целевой тип", "लक्ष्य प्रकार"],
+  ["نویز", "Noise points", "", "", "", "", "", "", ""],
+  ["هر دو کلاس لازم است", "Both classes are required", "", "", "", "", "", "", ""],
+  ["همبستگی", "Correlation", "الارتباط", "Korrelation", "Corrélation", "Correlación", "相关性", "Корреляция", "सहसंबंध"],
+  ["همه", "All", "الكل", "Alle", "Tout", "Todo", "全部", "Все", "सभी"],
+  ["هموارسازی نمایی", "Exponential smoothing", "", "", "", "", "", "", ""],
+  ["هیچ ستون ثابتی یافت نشد", "No constant columns found", "لم يتم العثور على أعمدة ثابتة", "Keine konstanten Spalten gefunden", "Aucune colonne constante trouvée", "No se encontraron columnas constantes", "未找到常量列", "Постоянные столбцы не найдены", "कोई स्थिर स्तंभ नहीं मिला"],
+  ["وابستگی معنادار احتمالی", "Possible significant dependency", "", "", "", "", "", "", ""],
+  ["واریانس تبیین شده", "Explained variance", "", "", "", "", "", "", ""],
+  ["واژگان", "Vocabulary", "", "", "", "", "", "", ""],
+  ["وضعیت", "Status", "الحالة", "Status", "Statut", "Estado", "状态", "Статус", "स्थिति"],
+  ["وظایف", "Tasks", "", "", "", "", "", "", ""],
+  ["پارتیشن‌ها", "Partitions", "الأقسام", "Partitionen", "Partitions", "Particiones", "分区数", "Разделы", "पार्टिशन"],
+  ["پاکسازی قالب‌بندی", "Clear formatting", "", "", "", "", "", "", ""],
+  ["پایین‌ترین", "Lowest", "", "", "", "", "", "", ""],
+  ["پرت حذف شده", "Outliers removed", "القيم الشاذة المحذوفة", "Entfernte Ausreißer", "Valeurs aberrantes supprimées", "Valores atípicos eliminados", "已删除异常值", "Удалено выбросов", "हटाए गए आउटलायर"],
+  ["پرت یافت شده", "Outliers found", "", "", "", "", "", "", ""],
+  ["پرت‌دارترین", "Most outliers", "", "", "", "", "", "", ""],
+  ["پسورد", "Password", "", "", "", "", "", "", ""],
+  ["پیش‌بینی", "Prediction", "", "", "", "", "", "", ""],
+  ["پیش‌بینی سری زمانی ({})", "Time series forecast ({})", "", "", "", "", "", "", ""],
+  ["چولگی", "Skewness", "", "", "", "", "", "", ""],
+  ["کامل", "Complete", "", "", "", "", "", "", ""],
+  ["کران بالا", "Upper bound", "الحد الأعلى", "Obere Grenze", "Borne supérieure", "Límite superior", "上界", "Верхняя граница", "ऊपरी सीमा"],
+  ["کران پایین", "Lower bound", "الحد الأدنى", "Untere Grenze", "Borne inférieure", "Límite inferior", "下界", "Нижняя граница", "निचली सीमा"],
+  ["کل", "Total", "الإجمالي", "Gesamt", "Total", "Total", "总计", "Всего", "कुल"],
+  ["کل خالی", "Total empty", "", "", "", "", "", "", ""],
+  ["کل دسته‌ها", "Total categories", "", "", "", "", "", "", ""],
+  ["کل کلمات", "Total words", "", "", "", "", "", "", ""],
+  ["کلاس مثبت", "Positive class", "", "", "", "", "", "", ""],
+  ["کلاس‌ها", "Classes", "", "", "", "", "", "", ""],
+  ["کلید راست", "Right key", "", "", "", "", "", "", ""],
+  ["کلید راست \"{}\" یافت نشد", "Right key \"{}\" not found", "", "", "", "", "", "", ""],
+  ["کلید چپ", "Left key", "", "", "", "", "", "", ""],
+  ["کلید چپ \"{}\" یافت نشد", "Left key \"{}\" not found", "", "", "", "", "", "", ""],
+  ["کوهورت‌ها", "Cohorts", "", "", "", "", "", "", ""],
+  ["گام", "Step", "الخطوة", "Schritt", "Étape", "Paso", "步长", "Шаг", "चरण"],
+  ["گام‌های تبدیل", "Transformation steps", "خطوات التحويل", "Transformationsschritte", "Étapes de transformation", "Pasos de transformación", "转换步骤", "Шаги преобразования", "रूपांतरण चरण"],
+  ["گام‌های پیش‌بینی", "Forecast steps", "", "", "", "", "", "", ""],
+  ["گره‌ها", "Nodes", "", "", "", "", "", "", ""],
+  ["گروه", "Group", "المجموعة", "Gruppe", "Groupe", "Grupo", "分组", "Группа", "समूह"],
+  ["گروه تکراری", "Duplicate groups", "", "", "", "", "", "", ""],
+  ["گروه یکتا", "Unique groups", "المجموعات الفريدة", "Eindeutige Gruppen", "Groupes uniques", "Grupos únicos", "唯一分组", "Уникальные группы", "अद्वितीय समूह"],
+  ["گروه‌بندی", "Grouping", "", "", "", "", "", "", ""],
+  ["گروه‌ها", "Groups", "المجموعات", "Gruppen", "Groupes", "Grupos", "分组数", "Группы", "समूह"],
+  ["گزارش تکراری‌ها", "Duplicates report", "", "", "", "", "", "", ""],
+  ["گزارش پرت ({})", "Outlier report ({})", "", "", "", "", "", "", ""],
+  ["یافت شد", "Found", "تم العثور", "Gefunden", "Trouvé", "Encontrado", "已找到", "Найдено", "मिला"],
+  ["یکتا", "Unique", "فريد", "Eindeutig", "Unique", "Único", "唯一", "Уникальные", "अद्वितीय"],
+  ["۲ کلاس لازم است", "2 classes are required", "", "", "", "", "", "", ""],
+  ["⚠️ زیاد", "⚠️ High", "", "", "", "", "", "", ""],
+  ["✅ قابل قبول", "✅ Acceptable", "", "", "", "", "", "", ""],
+  ["✅ معتبر", "✅ Valid", "✅ صالح", "✅ Gültig", "✅ Valide", "✅ Válido", "✅ 有效", "✅ Допустимо", "✅ मान्य"],
+  ["✅ کامل", "✅ Complete", "", "", "", "", "", "", ""],
+  ["❌ بحرانی", "❌ Critical", "", "", "", "", "", "", ""],
+  ["❌ نقض", "❌ Violations", "❌ مخالفات", "❌ Verstöße", "❌ Violations", "❌ Infracciones", "❌ 违规", "❌ Нарушения", "❌ उल्लंघन"]
+];
+let _riCompiled = null;
+const _riCache  = new Map();
+const _riWarned = new Set();
+const _RI_GAP   = '[\\s\\u200c\\u200d\\u200e\\u200f]*';
+
+function _riChar(c){
+  if (c === 'ی' || c === 'ي') return '[یي]';
+  if (c === 'ک' || c === 'ك') return '[کك]';
+  const d = '۰۱۲۳۴۵۶۷۸۹'.indexOf(c);
+  if (d >= 0) return '[' + d + c + String.fromCharCode(0x0660 + d) + ']';
+  return c.replace(/[.*+?^${}()|[\]\\\/]/g, '\\$&');
+}
+function _riChunkRe(chunk){
+  return Array.from(chunk.replace(/[\s\u200c\u200d\u200e\u200f]+/g, '')).map(_riChar).join(_RI_GAP);
+}
+function _riCompile(){
+  const exact = [], tpl = [];
+  for (const e of RESULT_I18N){
+    const chunks = e[0].split('{}');
+    const re = new RegExp('^' + _RI_GAP + chunks.map(_riChunkRe).join(_RI_GAP + '(.+?)' + _RI_GAP) + _RI_GAP + '$');
+    (chunks.length > 1 ? tpl : exact).push({re, e, len: e[0].length});
+  }
+  tpl.sort((a, b) => b.len - a.len);
+  return exact.concat(tpl);
+}
+function _riLookup(s){
+  if (_riCache.has(s)) return _riCache.get(s);
+  if (!_riCompiled) _riCompiled = _riCompile();
+  let hit = null;
+  for (const it of _riCompiled){
+    const m = it.re.exec(s);
+    if (m){ hit = {e: it.e, g: m.slice(1)}; break; }
+  }
+  _riCache.set(s, hit);
+  return hit;
+}
+// Translate a backend text (label / value / note / error) into the current language.
+function trResult(s){
+  if (typeof s !== 'string' || lang === 'fa' || !/[\u0600-\u06FF]/.test(s)) return s;
+  const hit = _riLookup(s);
+  if (!hit){
+    if (!_riWarned.has(s)){ _riWarned.add(s); console.warn('[SWAK i18n] untranslated backend text:', s); }
+    return s;
+  }
+  const i = _RI_LANGS.indexOf(lang);
+  let out = (i >= 0 && hit.e[i + 1]) || hit.e[1];
+  for (const g of hit.g) out = out.replace('{}', () => g.trim());
+  return out;
+}
+// Result card title = localized tool name (+ " — column" part sent by the backend).
+function trResultTitle(title, tool, isBackend){
+  if (lang === 'fa') return title;
+  const base = getToolLabel(tool);
+  const i = (isBackend && typeof title === 'string') ? title.indexOf(' \u2014 ') : -1;
+  return i >= 0 ? base + title.slice(i) : base;
+}
+
 // ── HELPERS ──
 function hl(text,q){
   if(!q)return text;
@@ -3679,11 +4095,11 @@ function renderResultPanel(tierId, toolId, isPro) {
     <!-- Stats Grid -->
     ${result.stats?`
     <div style="background:${C().bg2};border-radius:8px;border:1px solid ${C().border};overflow:hidden">
-      <div style="padding:8px 12px;border-bottom:1px solid ${C().border};font-size:10px;font-weight:700;color:${tier.color};letter-spacing:.04em">${result.title}</div>
+      <div style="padding:8px 12px;border-bottom:1px solid ${C().border};font-size:10px;font-weight:700;color:${tier.color};letter-spacing:.04em">${trResultTitle(result.title, tool, !!_backendRes)}</div>
       ${result.stats.map(([k,v])=>`
       <div class="result-row" style="display:flex;justify-content:space-between;align-items:center;padding:7px 12px;border-bottom:1px solid ${C().border}22">
-        <span style="font-size:11px;color:${C().text3}">${k}</span>
-        <span style="font-size:11px;font-weight:600;color:${C().text2};text-align:right">${v}</span>
+        <span style="font-size:11px;color:${C().text3}">${trResult(k)}</span>
+        <span style="font-size:11px;font-weight:600;color:${C().text2};text-align:right">${trResult(v)}</span>
       </div>`).join('')}
     </div>`:''}
 
@@ -3709,7 +4125,7 @@ function renderResultPanel(tierId, toolId, isPro) {
     </div>`:''}
 
     <!-- Note -->
-    ${result.note?`<div style="padding:7px 10px;background:${C().bg2};border-radius:6px;border:1px solid ${C().border};font-size:10px;color:${C().text3};line-height:1.5">ℹ ${result.note}</div>`:''}
+    ${result.note?`<div style="padding:7px 10px;background:${C().bg2};border-radius:6px;border:1px solid ${C().border};font-size:10px;color:${C().text3};line-height:1.5">ℹ ${trResult(result.note)}</div>`:''}
 
     <!-- Chart data (visualization tools) -->
     ${result.chart?`
@@ -5129,7 +5545,7 @@ async function runTool(tierId, toolId, isPro){
         rf(isPro);
         return;
       }
-      _showRunStep('#F87171','❌','Error: '+err.message.substring(0,60),null);
+      _showRunStep('#F87171','❌','Error: '+trResult(String(err.message)).substring(0,60),null);
       await new Promise(r=>setTimeout(r,2000));
       showResult = false;
       rf(isPro);
