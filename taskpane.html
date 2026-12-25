@@ -84,7 +84,7 @@ let showResult = false;
 let resultData = null;
 
 // ── VERSION & UPDATE SYSTEM ──
-const APP_VERSION = '1';
+const APP_VERSION = '1.0.0';
 const APP_NAME = 'Swak';
 
 const UPDATE_CHECK_URL = 'https://swaksoft.com/api/version.json';
@@ -383,10 +383,10 @@ Here's how to get started:
 • Use the Free plan with ${freeToolCount()} tools, no license needed
 • Upgrade anytime for access to all ${toolCount()} tools
 
-If you have any questions, visit swaksoft.com or reply to this message.
+If you have any questions, visit swaksoft.com.
 
 Thank you for choosing Swak Data Tools!
-The Swak Team`; },
+The Swaksoft Team`; },
   },
 ];
 
@@ -721,7 +721,7 @@ var I18N = {
     planIndividual:'Individual', planCorporate:'Corporate', period_monthly:'Monthly', period_quarterly:'3 Months', period_semi:'6 Months', period_annual:'Annual', getProIndividual:'Get Pro Individual', getTeam:'Get Team Plan', getBusiness:'Get Business Plan', getEnterprise:'Get Enterprise Plan',
     customCol:'Enter column name...', customColPh:'e.g. SalesAmount, OrderDate...',
     statusSuccess:'SUCCESS', errorLabel:'Error', backendMode:'Processed by the local Python engine', simMode:'Demo mode, start the backend for real processing', chartType:'Type', dataPoints:'data points', chartReady:'Chart data ready',
-    betaTip:'Beta version. Please report any mistakes you find.', installSteps:'Installation Steps',
+    installSteps:'Installation Steps',
     keyErrorMsg:'The license key you entered is not valid. Please check and try again.', keyNotFoundMsg:'The license stored on this device was not found. Please re-enter your license key.', quotaExceededTitle:'AI Quota Exceeded', quotaExceededMsg:'Monthly AI tokens exhausted.', quotaUsage:'Usage', quotaExceededBtn:'Buy More Tokens', upgradeRequired:'Upgrade to Pro to use this tool.',
     toastProActivated:'✓ Pro activated! All {TOOLS} tools unlocked.', toastProSim:'✓ Pro activated! (Preview simulation)', toastInvalidKey:'Invalid license key format', toastRequiresPro:'requires Pro', results:'results', searchFound:'Search Results, {n} found', tryLabel:'Try: sort, mean, cluster, pca, fill…', noResultsFor:'No results found for "{q}"', notFound:'not found', proAllTools:'All {TOOLS} tools', proLangs:'9 languages + RTL', proPriority:'Priority support', proValidation:'Internet-validated license', corpAllTools:'✓ All {TOOLS} tools', corpLangs:'✓ 9 languages + RTL', corpPriority:'✓ Priority support', seatLabel:'seat', planIndividual:'Pro Individual', planTeam:'Team', planBusiness:'Business', planEnterprise:'Enterprise', badgeTeam:'TEAM', badgeBusiness:'BUSINESS', badgeEnterprise:'ENTERPRISE', usersLabel:'users', freeToolsLabel:'free tools', freeIncludesBasic:'Data Cleaning, Sort, Filter, Pivot, Transpose', mlSuiteLabel:'ML Suite ({n} models)', statsSuiteLabel:'Statistics Suite ({n} tools)', aiInsightsSuiteLabel:'AI Insights ({n} tools)', allToolsLabel:'All {n} tools unlocked', allToolsUnlocked:'All {TOOLS} tools unlocked', nineUILangs:'9 UI languages', standardSupport:'Standard support', results:'results', toastUpgradeLink:'Upgrade ',
     tier_clean:'Data Cleaning', tier_filter:'Filter & Sort', tier_transform:'Transform', tier_stats:'Statistics', tier_ml:'Machine Learning', tier_viz:'Visualization', tier_ai:'AI Insights', tier_import:'Data Import', tier_export:'Data Export', tier_profiling:'Data Profiling', tier_productivity:'Productivity', tier_dataeng:'Data Engineering',
@@ -738,7 +738,7 @@ var I18N = {
     aiAnalysis:'AI ANALYSIS', writtenExcel:'Written to Excel', completed:'Completed',
     noResults:'No results for', trySearch:'Try: sort, mean, cluster, pca, fill...',
     searchResults:'Search Results', found:'found',
-    navigate:'↑↓ navigate', version:'v', open:'↵ open', esc:'Esc clear',
+    navigate:'↑↓ navigate', version:'version', open:'↵ open', esc:'Esc clear',
     reqCols:'* Select required columns',
     processing:'Processing', rows:'rows',
     monthly:'Pro Monthly', quarterly:'Pro 3-Month',
@@ -798,7 +798,7 @@ var I18N = {
     planIndividual:'شخصی', planCorporate:'سازمانی', period_monthly:'ماهانه', period_quarterly:'۳ ماهه', period_semi:'۶ ماهه', period_annual:'سالانه', getProIndividual:'خرید پرو شخصی', getTeam:'خرید پلن تیم', getBusiness:'خرید پلن تجاری', getEnterprise:'خرید پلن سازمانی',
     customCol:'نام ستون را وارد کنید...', customColPh:'مثال: مبلغ_فروش، تاریخ_سفارش...',
     statusSuccess:'موفق', errorLabel:'خطا', backendMode:'پردازش شده توسط موتور محلی پایتون', simMode:'حالت نمایشی؛ برای پردازش واقعی، بک‌اند را اجرا کنید', chartType:'نوع', dataPoints:'نقطه داده', chartReady:'داده‌های نمودار آماده است',
-    betaTip:'نسخه‌ی آزمایشی (بتا). لطفاً اشتباهات را گزارش دهید.', installSteps:'مراحل نصب',
+    installSteps:'مراحل نصب',
     keyErrorMsg:'کلید لایسنس واردشده معتبر نیست. لطفاً بررسی کرده و دوباره تلاش کنید.', keyNotFoundMsg:'لایسنس ذخیره‌شده روی این دستگاه پیدا نشد. لطفاً کلید لایسنس را دوباره وارد کنید.', quotaExceededTitle:'سهمیه هوش مصنوعی تمام شد', quotaExceededMsg:'توکن‌های ماهانه هوش مصنوعی تمام شده است.', quotaUsage:'مصرف', quotaExceededBtn:'خرید توکن بیشتر', upgradeRequired:'برای استفاده از این ابزار به نسخه Pro ارتقا دهید.',
     toastProActivated:'✓ Pro فعال شد! همه {TOOLS} ابزار باز شد.', toastProSim:'✓ Pro فعال شد! (نمایش پیش‌نمایش)', toastInvalidKey:'فرمت کلید لایسنس نادرست است', toastRequiresPro:'نیاز به Pro دارد', results:'نتیجه', searchFound:'نتایج جستجو, {n} مورد یافت شد', tryLabel:'پیشنهاد: مرتب‌سازی، میانگین، خوشه‌بندی، pca، تکمیل…', noResultsFor:'نتیجه‌ای برای "{q}" یافت نشد', notFound:'یافت نشد', proAllTools:'همه {TOOLS} ابزار', proLangs:'۹ زبان + RTL', proPriority:'پشتیبانی اولویت‌دار', proValidation:'لایسنس با اعتبارسنجی آنلاین', corpAllTools:'✓ همه {TOOLS} ابزار', corpLangs:'✓ ۹ زبان + RTL', corpPriority:'✓ پشتیبانی اولویت‌دار', seatLabel:'کاربر', planIndividual:'پرو شخصی', planTeam:'تیم', planBusiness:'کسب‌وکار', planEnterprise:'سازمانی', badgeTeam:'تیم', badgeBusiness:'کسب‌وکار', badgeEnterprise:'سازمانی', usersLabel:'کاربر', freeToolsLabel:'ابزار رایگان', freeIncludesBasic:'پاکسازی، مرتب‌سازی، فیلتر، پیوت، ترانهاده', mlSuiteLabel:'مجموعه ML ({n} مدل)', statsSuiteLabel:'مجموعه آمار ({n} ابزار)', aiInsightsSuiteLabel:'هوش مصنوعی ({n} ابزار)', allToolsLabel:'همه {n} ابزار باز شده', allToolsUnlocked:'همه {TOOLS} ابزار باز شده', nineUILangs:'۹ زبان رابط کاربری', standardSupport:'پشتیبانی استاندارد', results:'نتیجه', toastUpgradeLink:'ارتقا ',
     tier_clean:'پاکسازی داده', tier_filter:'فیلتر و مرتب‌سازی', tier_transform:'تبدیل', tier_stats:'آمار', tier_ml:'یادگیری ماشین', tier_viz:'نمایش', tier_ai:'هوش مصنوعی', tier_import:'ورود داده', tier_export:'خروج داده', tier_profiling:'پروفایل داده', tier_productivity:'بهره‌وری', tier_dataeng:'مهندسی داده',
@@ -874,7 +874,7 @@ var I18N = {
     planIndividual:'فردي', planCorporate:'للشركات', period_monthly:'شهري', period_quarterly:'٣ أشهر', period_semi:'٦ أشهر', period_annual:'سنوي', getProIndividual:'احصل على برو الفردي', getTeam:'احصل على خطة الفريق', getBusiness:'احصل على خطة الأعمال', getEnterprise:'احصل على خطة المؤسسة',
     customCol:'أدخل اسم العمود...', customColPh:'مثال: SalesAmount, OrderDate...',
     statusSuccess:'نجاح', errorLabel:'خطأ', backendMode:'تمت المعالجة بواسطة محرك Python المحلي', simMode:'وضع تجريبي، شغّل الخادم المحلي للمعالجة الفعلية', chartType:'النوع', dataPoints:'نقاط بيانات', chartReady:'بيانات المخطط جاهزة',
-    betaTip:'نسخة تجريبية (بيتا). يُرجى إبلاغنا عن أي خطأ تجده.', installSteps:'خطوات التثبيت',
+    installSteps:'خطوات التثبيت',
     keyErrorMsg:'مفتاح الترخيص الذي أدخلته غير صالح. يُرجى التحقق والمحاولة مرة أخرى.', keyNotFoundMsg:'لم يتم العثور على الترخيص المخزّن على هذا الجهاز. يُرجى إعادة إدخال مفتاح الترخيص.', quotaExceededTitle:'تم تجاوز حصة الذكاء الاصطناعي', quotaExceededMsg:'نفدت رموز الذكاء الاصطناعي الشهرية.', quotaUsage:'الاستخدام', quotaExceededBtn:'شراء المزيد من الرموز', upgradeRequired:'قم بالترقية إلى Pro لاستخدام هذه الأداة.', expiringLabel:'ترخيصك على وشك الانتهاء، يُرجى التجديد.',
     toastProActivated:'✓ تم تفعيل Pro! تم فتح جميع {TOOLS} أداة.', toastProSim:'✓ تم تفعيل Pro! (معاينة)', toastInvalidKey:'تنسيق مفتاح الترخيص غير صحيح', toastRequiresPro:'يتطلب Pro', results:'نتائج', searchFound:'نتائج البحث, {n} تم العثور عليها', tryLabel:'جرب: ترتيب، متوسط، تجميع، pca، ملء…', noResultsFor:'لا توجد نتائج لـ "{q}"', notFound:'غير موجود', proAllTools:'جميع {TOOLS} أداة', proLangs:'٩ لغات + RTL', proPriority:'دعم ذو أولوية', proValidation:'ترخيص بالتحقق عبر الإنترنت', corpAllTools:'✓ جميع {TOOLS} أداة', corpLangs:'✓ ٩ لغات + RTL', corpPriority:'✓ دعم ذو أولوية', seatLabel:'مستخدم', planIndividual:'برو الفردي', planTeam:'فريق', planBusiness:'أعمال', planEnterprise:'مؤسسة', badgeTeam:'فريق', badgeBusiness:'أعمال', badgeEnterprise:'مؤسسة', usersLabel:'مستخدم', freeToolsLabel:'أداة مجانية', freeIncludesBasic:'تنظيف، فرز، تصفية، محوري، تحويل', mlSuiteLabel:'مجموعة ML ({n} نموذج)', statsSuiteLabel:'مجموعة الإحصاء ({n} أداة)', aiInsightsSuiteLabel:'رؤى الذكاء الاصطناعي ({n} أداة)', allToolsLabel:'جميع {n} أداة مفتوحة', allToolsUnlocked:'جميع {TOOLS} أداة مفتوحة', nineUILangs:'٩ لغات للواجهة', standardSupport:'دعم قياسي', results:'نتائج', toastUpgradeLink:'ترقية ',
     tier_clean:'تنظيف البيانات', tier_filter:'تصفية وترتيب', tier_transform:'تحويل', tier_stats:'إحصاء', tier_ml:'تعلم الآلة', tier_viz:'تصور', tier_ai:'ذكاء اصطناعي', tier_import:'استيراد البيانات', tier_export:'تصدير البيانات', tier_profiling:'تحليل ملف البيانات', tier_productivity:'الإنتاجية', tier_dataeng:'هندسة البيانات',
@@ -948,7 +948,7 @@ var I18N = {
     planIndividual:'Einzelperson', planCorporate:'Unternehmen', period_monthly:'Monatlich', period_quarterly:'3 Monate', period_semi:'6 Monate', period_annual:'Jährlich', getProIndividual:'Pro Einzelperson holen', getTeam:'Team-Plan holen', getBusiness:'Business-Plan holen', getEnterprise:'Enterprise-Plan holen',
     customCol:'Spaltenname eingeben...', customColPh:'z.B. Umsatz, Bestelldatum...',
     statusSuccess:'ERFOLG', errorLabel:'Fehler', backendMode:'Verarbeitet von der lokalen Python-Engine', simMode:'Demomodus – starten Sie das Backend für die echte Verarbeitung', chartType:'Typ', dataPoints:'Datenpunkte', chartReady:'Diagrammdaten bereit',
-    betaTip:'Beta-Version. Bitte melden Sie gefundene Fehler.', installSteps:'Installationsschritte',
+    installSteps:'Installationsschritte',
     deviceTamperMsg:'Sicherheitscodes manipuliert oder Hardware-ID nicht gefunden. Das Add-in ist gesperrt.', deviceTamperTitle:'Sicherheitswarnung', enterLicense:'Lizenzschlüssel eingeben', expiredMsg:'Ihre Lizenz ist abgelaufen. Bitte verlängern Sie sie, um fortzufahren.', expiredTitle:'Lizenz abgelaufen', keyErrorTitle:'Ungültiger Lizenzschlüssel', rateLimitMsg:'Zu viele fehlgeschlagene Versuche. Warten Sie 1 Stunde, bevor Sie es erneut versuchen.', rateLimitTitle:'Zu viele Versuche', renewNow:'Jetzt verlängern', revokedMsg:'Diese Lizenz wurde widerrufen. Wenden Sie sich an den Support.', revokedTitle:'Lizenz widerrufen', serverErrorMsg:'Ein unerwarteter Fehler ist aufgetreten. Bitte versuchen Sie es erneut.', serverErrorTitle:'Serverfehler', suspendedMsg:'Diese Lizenz ist vorübergehend gesperrt. Wenden Sie sich an den Support.', suspendedTitle:'Lizenz gesperrt', timeoutMsg:'Verbindung zu den Swak-Data-Tools-Servern nicht möglich. Bitte prüfen Sie Ihre Verbindung und versuchen Sie es erneut.', timeoutTitle:'Verbindungs-Zeitüberschreitung', keyErrorMsg:'Der eingegebene Lizenzschlüssel ist ungültig. Bitte prüfen Sie ihn und versuchen Sie es erneut.', keyNotFoundMsg:'Die auf diesem Gerät gespeicherte Lizenz wurde nicht gefunden. Bitte geben Sie Ihren Lizenzschlüssel erneut ein.', quotaExceededTitle:'KI-Kontingent überschritten', quotaExceededMsg:'Die monatlichen KI-Token sind aufgebraucht.', quotaUsage:'Nutzung', quotaExceededBtn:'Weitere Token kaufen', upgradeRequired:'Upgraden Sie auf Pro, um dieses Tool zu nutzen.',
     toastProActivated:'✓ Pro aktiviert! Alle {TOOLS} Tools freigeschaltet.', toastProSim:'✓ Pro aktiviert! (Vorschau-Simulation)', toastInvalidKey:'Ungültiges Lizenzschlüssel-Format', toastRequiresPro:'erfordert Pro', results:'Ergebnisse', searchFound:'Suchergebnisse, {n} gefunden', tryLabel:'Versuche: sortieren, Mittelwert, Cluster, pca, füllen…', noResultsFor:'Keine Ergebnisse für „{q}"', notFound:'nicht gefunden', proAllTools:'Alle {TOOLS} Tools', proLangs:'9 Sprachen + RTL', proPriority:'Prioritätssupport', proValidation:'Internet-validierte Lizenz', corpAllTools:'✓ Alle {TOOLS} Tools', corpLangs:'✓ 9 Sprachen + RTL', corpPriority:'✓ Prioritätssupport', seatLabel:'Nutzer', planIndividual:'Pro Einzelperson', planTeam:'Team', planBusiness:'Business', planEnterprise:'Enterprise', badgeTeam:'TEAM', badgeBusiness:'BUSINESS', badgeEnterprise:'ENTERPRISE', usersLabel:'Nutzer', freeToolsLabel:'kostenlose Tools', freeIncludesBasic:'Bereinigung, Sortieren, Filter, Pivot, Transponieren', mlSuiteLabel:'ML-Suite ({n} Modelle)', statsSuiteLabel:'Statistik-Suite ({n} Tools)', aiInsightsSuiteLabel:'KI-Einblicke ({n} Tools)', allToolsLabel:'Alle {n} Tools freigeschaltet', allToolsUnlocked:'Alle {TOOLS} Tools freigeschaltet', nineUILangs:'9 UI-Sprachen', standardSupport:'Standardsupport', results:'Ergebnisse', toastUpgradeLink:'Upgrade ',
     tier_clean:'Datenbereinigung', tier_filter:'Filter & Sortierung', tier_transform:'Transformation', tier_stats:'Statistik', tier_ml:'Maschinelles Lernen', tier_viz:'Visualisierung', tier_ai:'KI-Analysen', tier_import:'Datenimport', tier_export:'Datenexport', tier_profiling:'Datenprofiling', tier_productivity:'Produktivität', tier_dataeng:'Datentechnik',
@@ -965,7 +965,7 @@ var I18N = {
     aiAnalysis:'KI-ANALYSE', writtenExcel:'In Excel geschrieben', completed:'Abgeschlossen',
     noResults:'Keine Ergebnisse für', trySearch:'Versuche: sort, mean, cluster...',
     searchResults:'Suchergebnisse', found:'gefunden',
-    navigate:'↑↓ navigieren', version:'v', open:'↵ öffnen', esc:'Esc leeren',
+    navigate:'↑↓ navigieren', version:'Version', open:'↵ öffnen', esc:'Esc leeren',
     reqCols:'* Pflichtfelder auswählen',
     processing:'Verarbeitung', rows:'Zeilen',
     monthly:'Pro Monatlich', quarterly:'Pro 3-Monat',
@@ -1013,7 +1013,7 @@ var I18N = {
     planIndividual:'Individuel', planCorporate:'Entreprise', period_monthly:'Mensuel', period_quarterly:'3 Mois', period_semi:'6 Mois', period_annual:'Annuel', getProIndividual:'Obtenir Pro Individuel', getTeam:'Obtenir Plan Équipe', getBusiness:'Obtenir Plan Business', getEnterprise:'Obtenir Plan Entreprise',
     customCol:'Saisir le nom de colonne...', customColPh:'ex. MontantVentes, DateCommande...',
     statusSuccess:'SUCCÈS', errorLabel:'Erreur', backendMode:'Traité par le moteur Python local', simMode:'Mode démo – lancez le backend pour un traitement réel', chartType:'Type', dataPoints:'points de données', chartReady:'Données du graphique prêtes',
-    betaTip:'Version bêta. Merci de nous signaler toute erreur.', installSteps:'Étapes d\'installation',
+    installSteps:'Étapes d\'installation',
     deviceTamperMsg:'Codes de sécurité altérés ou identifiant matériel introuvable. Le complément est verrouillé.', deviceTamperTitle:'Alerte de sécurité', enterLicense:'Saisir la clé de licence', expiredMsg:'Votre licence a expiré. Veuillez la renouveler pour continuer.', expiredTitle:'Licence expirée', keyErrorTitle:'Clé de licence invalide', rateLimitMsg:'Trop de tentatives échouées. Patientez 1 heure avant de réessayer.', rateLimitTitle:'Trop de tentatives', renewNow:'Renouveler maintenant', revokedMsg:'Cette licence a été révoquée. Contactez le support.', revokedTitle:'Licence révoquée', serverErrorMsg:'Une erreur inattendue s\'est produite. Veuillez réessayer.', serverErrorTitle:'Erreur du serveur', suspendedMsg:'Cette licence est temporairement suspendue. Contactez le support.', suspendedTitle:'Licence suspendue', timeoutMsg:'Impossible de se connecter aux serveurs Swak Data Tools. Vérifiez votre connexion et réessayez.', timeoutTitle:'Délai de connexion dépassé', keyErrorMsg:'La clé de licence saisie n\'est pas valide. Vérifiez-la et réessayez.', keyNotFoundMsg:'La licence enregistrée sur cet appareil est introuvable. Veuillez saisir à nouveau votre clé de licence.', quotaExceededTitle:'Quota IA dépassé', quotaExceededMsg:'Les jetons IA mensuels sont épuisés.', quotaUsage:'Utilisation', quotaExceededBtn:'Acheter plus de jetons', upgradeRequired:'Passez à Pro pour utiliser cet outil.',
     toastProActivated:'✓ Pro activé ! {TOOLS} outils déverrouillés.', toastProSim:'✓ Pro activé ! (Simulation aperçu)', toastInvalidKey:'Format de clé de licence invalide', toastRequiresPro:'nécessite Pro', results:'résultats', searchFound:'Résultats, {n} trouvés', tryLabel:'Essayez: trier, moyenne, cluster, pca, remplir…', noResultsFor:'Aucun résultat pour « {q} »', notFound:'introuvable', proAllTools:'Tous les {TOOLS} outils', proLangs:'9 langues + RTL', proPriority:'Support prioritaire', proValidation:'Licence validée en ligne', corpAllTools:'✓ Tous les {TOOLS} outils', corpLangs:'✓ 9 langues + RTL', corpPriority:'✓ Support prioritaire', seatLabel:'utilisateur', planIndividual:'Pro Individuel', planTeam:'Équipe', planBusiness:'Affaires', planEnterprise:'Entreprise', badgeTeam:'ÉQUIPE', badgeBusiness:'AFFAIRES', badgeEnterprise:'ENTREPRISE', usersLabel:'utilisateurs', freeToolsLabel:'outils gratuits', freeIncludesBasic:'Nettoyage, tri, filtres, pivot, transposer', mlSuiteLabel:'Suite ML ({n} modèles)', statsSuiteLabel:'Suite statistiques ({n} outils)', aiInsightsSuiteLabel:'Insights IA ({n} outils)', allToolsLabel:'Tous les {n} outils déverrouillés', allToolsUnlocked:'Tous les {TOOLS} outils déverrouillés', nineUILangs:'9 langues UI', standardSupport:'Support standard', results:'résultats', toastUpgradeLink:'Mettre à niveau ',
     tier_clean:'Nettoyage des données', tier_filter:'Filtrer & Trier', tier_transform:'Transformer', tier_stats:'Statistiques', tier_ml:'Apprentissage automatique', tier_viz:'Visualisation', tier_ai:'IA & Insights', tier_import:'Import de données', tier_export:'Export de données', tier_profiling:'Profilage des données', tier_productivity:'Productivité', tier_dataeng:'Ingénierie des données',
@@ -1030,7 +1030,7 @@ var I18N = {
     aiAnalysis:'ANALYSE IA', writtenExcel:'Écrit dans Excel', completed:'Terminé',
     noResults:'Aucun résultat pour', trySearch:'Essayez : sort, mean, cluster...',
     searchResults:'Résultats de recherche', found:'trouvé(s)',
-    navigate:'↑↓ naviguer', version:'v', open:'↵ ouvrir', esc:'Esc effacer',
+    navigate:'↑↓ naviguer', version:'version', open:'↵ ouvrir', esc:'Esc effacer',
     reqCols:'* Sélectionner les colonnes requises',
     processing:'Traitement', rows:'lignes',
     monthly:'Pro Mensuel', quarterly:'Pro 3 Mois',
@@ -1078,7 +1078,7 @@ var I18N = {
     planIndividual:'Individual', planCorporate:'Corporativo', period_monthly:'Mensual', period_quarterly:'3 Meses', period_semi:'6 Meses', period_annual:'Anual', getProIndividual:'Obtener Pro Individual', getTeam:'Obtener Plan Equipo', getBusiness:'Obtener Plan Negocio', getEnterprise:'Obtener Plan Empresa',
     customCol:'Ingresar nombre de columna...', customColPh:'ej. MontoVentas, FechaPedido...',
     statusSuccess:'ÉXITO', errorLabel:'Error', backendMode:'Procesado por el motor local de Python', simMode:'Modo demo: inicie el backend para el procesamiento real', chartType:'Tipo', dataPoints:'puntos de datos', chartReady:'Datos del gráfico listos',
-    betaTip:'Versión beta. Por favor, infórmenos de cualquier error.', installSteps:'Pasos de instalación',
+    installSteps:'Pasos de instalación',
     deviceTamperMsg:'Códigos de seguridad alterados o ID de hardware no encontrado. El complemento está bloqueado.', deviceTamperTitle:'Alerta de seguridad', enterLicense:'Introducir clave de licencia', expiredMsg:'Su licencia ha caducado. Renuévela para continuar.', expiredTitle:'Licencia caducada', keyErrorTitle:'Clave de licencia no válida', rateLimitMsg:'Demasiados intentos fallidos. Espere 1 hora antes de volver a intentarlo.', rateLimitTitle:'Demasiados intentos', renewNow:'Renovar ahora', revokedMsg:'Esta licencia ha sido revocada. Póngase en contacto con soporte.', revokedTitle:'Licencia revocada', serverErrorMsg:'Se produjo un error inesperado. Inténtelo de nuevo.', serverErrorTitle:'Error del servidor', suspendedMsg:'Esta licencia está suspendida temporalmente. Póngase en contacto con soporte.', suspendedTitle:'Licencia suspendida', timeoutMsg:'No se pudo conectar con los servidores de Swak Data Tools. Compruebe su conexión e inténtelo de nuevo.', timeoutTitle:'Tiempo de conexión agotado', keyErrorMsg:'La clave de licencia introducida no es válida. Compruébela e inténtelo de nuevo.', keyNotFoundMsg:'No se encontró la licencia guardada en este dispositivo. Vuelva a introducir su clave de licencia.', quotaExceededTitle:'Cuota de IA superada', quotaExceededMsg:'Se agotaron los tokens de IA del mes.', quotaUsage:'Uso', quotaExceededBtn:'Comprar más tokens', upgradeRequired:'Actualice a Pro para usar esta herramienta.',
     toastProActivated:'✓ ¡Pro activado! {TOOLS} herramientas desbloqueadas.', toastProSim:'✓ ¡Pro activado! (Simulación vista previa)', toastInvalidKey:'Formato de clave de licencia inválido', toastRequiresPro:'requiere Pro', results:'resultados', searchFound:'Resultados, {n} encontrados', tryLabel:'Prueba: ordenar, media, cluster, pca, rellenar…', noResultsFor:'Sin resultados para "{q}"', notFound:'no encontrado', proAllTools:'Todas las {TOOLS} herramientas', proLangs:'9 idiomas + RTL', proPriority:'Soporte prioritario', proValidation:'Licencia validada en línea', corpAllTools:'✓ Todas las {TOOLS} herramientas', corpLangs:'✓ 9 idiomas + RTL', corpPriority:'✓ Soporte prioritario', seatLabel:'usuario', planIndividual:'Pro Individual', planTeam:'Equipo', planBusiness:'Negocio', planEnterprise:'Empresa', badgeTeam:'EQUIPO', badgeBusiness:'NEGOCIO', badgeEnterprise:'EMPRESA', usersLabel:'usuarios', freeToolsLabel:'herramientas gratuitas', freeIncludesBasic:'Limpieza, ordenar, filtros, pivot, transponer', mlSuiteLabel:'Suite ML ({n} modelos)', statsSuiteLabel:'Suite estadísticas ({n} herramientas)', aiInsightsSuiteLabel:'Insights IA ({n} herramientas)', allToolsLabel:'Todas las {n} herramientas desbloqueadas', allToolsUnlocked:'Todas las {TOOLS} herramientas desbloqueadas', nineUILangs:'9 idiomas UI', standardSupport:'Soporte estándar', results:'resultados', toastUpgradeLink:'Actualizar ',
     tier_clean:'Limpieza de datos', tier_filter:'Filtrar & Ordenar', tier_transform:'Transformar', tier_stats:'Estadísticas', tier_ml:'Aprendizaje automático', tier_viz:'Visualización', tier_ai:'IA & Análisis', tier_import:'Importar datos', tier_export:'Exportar datos', tier_profiling:'Perfil de datos', tier_productivity:'Productividad', tier_dataeng:'Ingeniería de datos',
@@ -1095,7 +1095,7 @@ var I18N = {
     aiAnalysis:'ANÁLISIS IA', writtenExcel:'Escrito en Excel', completed:'Completado',
     noResults:'Sin resultados para', trySearch:'Prueba: sort, mean, cluster...',
     searchResults:'Resultados de búsqueda', found:'encontrado(s)',
-    navigate:'↑↓ navegar', version:'v', open:'↵ abrir', esc:'Esc limpiar',
+    navigate:'↑↓ navegar', version:'versión', open:'↵ abrir', esc:'Esc limpiar',
     reqCols:'* Selecciona columnas requeridas',
     processing:'Procesando', rows:'filas',
     monthly:'Pro Mensual', quarterly:'Pro 3 Meses',
@@ -1143,7 +1143,7 @@ var I18N = {
     planIndividual:'个人版', planCorporate:'企业版', period_monthly:'月付', period_quarterly:'3个月', period_semi:'6个月', period_annual:'年付', getProIndividual:'购买Pro个人版', getTeam:'购买团队版', getBusiness:'购买商业版', getEnterprise:'购买企业版',
     customCol:'输入列名...', customColPh:'例如: 销售额, 订单日期...',
     statusSuccess:'成功', errorLabel:'错误', backendMode:'由本地 Python 引擎处理', simMode:'演示模式，请启动后端以进行真实处理', chartType:'类型', dataPoints:'个数据点', chartReady:'图表数据已就绪',
-    betaTip:'测试版。如发现错误，请反馈给我们。', installSteps:'安装步骤',
+    installSteps:'安装步骤',
     deviceTamperMsg:'安全代码被篡改或未找到硬件 ID。加载项已被锁定。', deviceTamperTitle:'安全警报', enterLicense:'输入许可证密钥', expiredMsg:'您的许可证已过期，请续订后继续使用。', expiredTitle:'许可证已过期', keyErrorTitle:'许可证密钥无效', rateLimitMsg:'失败尝试次数过多，请等待 1 小时后重试。', rateLimitTitle:'尝试次数过多', renewNow:'立即续订', revokedMsg:'此许可证已被吊销，请联系技术支持。', revokedTitle:'许可证已吊销', serverErrorMsg:'发生意外错误，请重试。', serverErrorTitle:'服务器错误', suspendedMsg:'此许可证已被暂时停用，请联系技术支持。', suspendedTitle:'许可证已停用', timeoutMsg:'无法连接到 Swak Data Tools 服务器，请检查网络连接后重试。', timeoutTitle:'连接超时', keyErrorMsg:'您输入的许可证密钥无效，请检查后重试。', keyNotFoundMsg:'未找到此设备上保存的许可证，请重新输入许可证密钥。', quotaExceededTitle:'AI 配额已用尽', quotaExceededMsg:'本月 AI 令牌已用完。', quotaUsage:'使用量', quotaExceededBtn:'购买更多令牌', upgradeRequired:'升级到 Pro 以使用此工具。',
     toastProActivated:'✓ Pro 已激活！{TOOLS}个工具已解锁。', toastProSim:'✓ Pro 已激活！（预览模拟）', toastInvalidKey:'许可证密钥格式无效', toastRequiresPro:'需要 Pro', results:'个结果', searchFound:'搜索结果, 找到 {n} 个', tryLabel:'试试: 排序、均值、聚类、pca、填充…', noResultsFor:'未找到"{q}"的结果', notFound:'未找到', proAllTools:'全部{TOOLS}个工具', proLangs:'9种语言 + RTL', proPriority:'优先支持', proValidation:'在线验证许可证', corpAllTools:'✓ 全部{TOOLS}个工具', corpLangs:'✓ 9种语言 + RTL', corpPriority:'✓ 优先支持', seatLabel:'用户', planIndividual:'专业个人版', planTeam:'团队版', planBusiness:'商业版', planEnterprise:'企业版', badgeTeam:'团队', badgeBusiness:'商业', badgeEnterprise:'企业', usersLabel:'用户', freeToolsLabel:'个免费工具', freeIncludesBasic:'清洗、排序、筛选、透视、转置', mlSuiteLabel:'ML套件（{n}个模型）', statsSuiteLabel:'统计套件（{n}个工具）', aiInsightsSuiteLabel:'AI洞察（{n}个工具）', allToolsLabel:'全部{n}个工具已解锁', allToolsUnlocked:'全部{TOOLS}个工具已解锁', nineUILangs:'9种UI语言', standardSupport:'标准支持', results:'个结果', toastUpgradeLink:'升级 ',
     tier_clean:'数据清洗', tier_filter:'筛选与排序', tier_transform:'数据转换', tier_stats:'统计分析', tier_ml:'机器学习', tier_viz:'可视化', tier_ai:'AI分析', tier_import:'数据导入', tier_export:'数据导出', tier_profiling:'数据剖析', tier_productivity:'效率工具', tier_dataeng:'数据工程',
@@ -1208,7 +1208,7 @@ var I18N = {
     planIndividual:'Индивидуальный', planCorporate:'Корпоративный', period_monthly:'Ежемесячно', period_quarterly:'3 Месяца', period_semi:'6 Месяцев', period_annual:'Ежегодно', getProIndividual:'Купить Pro Индивидуальный', getTeam:'Купить Командный план', getBusiness:'Купить Бизнес-план', getEnterprise:'Купить Корпоративный план',
     customCol:'Введите название столбца...', customColPh:'напр. СуммаПродаж, ДатаЗаказа...',
     statusSuccess:'УСПЕХ', errorLabel:'Ошибка', backendMode:'Обработано локальным движком Python', simMode:'Демо-режим — запустите бэкенд для реальной обработки', chartType:'Тип', dataPoints:'точек данных', chartReady:'Данные диаграммы готовы',
-    betaTip:'Бета-версия. Сообщайте нам об обнаруженных ошибках.', installSteps:'Шаги установки',
+    installSteps:'Шаги установки',
     deviceTamperMsg:'Коды безопасности изменены или идентификатор оборудования не найден. Надстройка заблокирована.', deviceTamperTitle:'Предупреждение безопасности', enterLicense:'Введите лицензионный ключ', expiredMsg:'Срок действия лицензии истёк. Продлите её, чтобы продолжить.', expiredTitle:'Срок лицензии истёк', keyErrorTitle:'Недействительный лицензионный ключ', rateLimitMsg:'Слишком много неудачных попыток. Подождите 1 час перед повторной попыткой.', rateLimitTitle:'Слишком много попыток', renewNow:'Продлить сейчас', revokedMsg:'Эта лицензия отозвана. Обратитесь в службу поддержки.', revokedTitle:'Лицензия отозвана', serverErrorMsg:'Произошла непредвиденная ошибка. Повторите попытку.', serverErrorTitle:'Ошибка сервера', suspendedMsg:'Эта лицензия временно приостановлена. Обратитесь в службу поддержки.', suspendedTitle:'Лицензия приостановлена', timeoutMsg:'Не удалось подключиться к серверам Swak Data Tools. Проверьте подключение и повторите попытку.', timeoutTitle:'Тайм-аут подключения', keyErrorMsg:'Введённый лицензионный ключ недействителен. Проверьте его и повторите попытку.', keyNotFoundMsg:'Лицензия, сохранённая на этом устройстве, не найдена. Введите лицензионный ключ ещё раз.', quotaExceededTitle:'Квота ИИ исчерпана', quotaExceededMsg:'Месячные токены ИИ исчерпаны.', quotaUsage:'Использование', quotaExceededBtn:'Купить больше токенов', upgradeRequired:'Перейдите на Pro, чтобы использовать этот инструмент.',
     toastProActivated:'✓ Pro активирован! {TOOLS} инструментов разблокированы.', toastProSim:'✓ Pro активирован! (Симуляция превью)', toastInvalidKey:'Неверный формат лицензионного ключа', toastRequiresPro:'требует Pro', results:'результатов', searchFound:'Результаты, найдено {n}', tryLabel:'Попробуйте: сортировка, среднее, кластер, pca, заполнить…', noResultsFor:'По запросу «{q}» ничего не найдено', notFound:'не найдено', proAllTools:'Все {TOOLS} инструментов', proLangs:'9 языков + RTL', proPriority:'Приоритетная поддержка', proValidation:'Лицензия с онлайн-проверкой', corpAllTools:'✓ Все {TOOLS} инструментов', corpLangs:'✓ 9 языков + RTL', corpPriority:'✓ Приоритетная поддержка', seatLabel:'пользователь', planIndividual:'Про Индивидуальный', planTeam:'Команда', planBusiness:'Бизнес', planEnterprise:'Корпоративный', badgeTeam:'КОМАНДА', badgeBusiness:'БИЗНЕС', badgeEnterprise:'КОРПОРАТ', usersLabel:'пользователей', freeToolsLabel:'бесплатных инструментов', freeIncludesBasic:'Очистка, сортировка, фильтры, сводная, транспонирование', mlSuiteLabel:'Пакет ML ({n} моделей)', statsSuiteLabel:'Статистика ({n} инструментов)', aiInsightsSuiteLabel:'AI-инсайты ({n} инструментов)', allToolsLabel:'Все {n} инструментов разблокированы', allToolsUnlocked:'Все {TOOLS} инструментов разблокированы', nineUILangs:'9 языков интерфейса', standardSupport:'Стандартная поддержка', results:'результатов', toastUpgradeLink:'Обновить ',
     tier_clean:'Очистка данных', tier_filter:'Фильтр и сортировка', tier_transform:'Трансформация', tier_stats:'Статистика', tier_ml:'Машинное обучение', tier_viz:'Визуализация', tier_ai:'ИИ-Аналитика', tier_import:'Импорт данных', tier_export:'Экспорт данных', tier_profiling:'Профилирование данных', tier_productivity:'Продуктивность', tier_dataeng:'Инженерия данных',
@@ -1225,7 +1225,7 @@ var I18N = {
     aiAnalysis:'ИИ АНАЛИЗ', writtenExcel:'Записано в Excel', completed:'Выполнено',
     noResults:'Нет результатов для', trySearch:'Попробуйте: sort, mean, cluster...',
     searchResults:'Результаты поиска', found:'найдено',
-    navigate:'↑↓ навигация', version:'v', open:'↵ открыть', esc:'Esc очистить',
+    navigate:'↑↓ навигация', version:'версия', open:'↵ открыть', esc:'Esc очистить',
     reqCols:'* Выберите обязательные столбцы',
     processing:'Обработка', rows:'строк',
     monthly:'Pro Ежемесячно', quarterly:'Pro 3 Месяца',
@@ -1273,7 +1273,7 @@ var I18N = {
     planIndividual:'व्यक्तिगत', planCorporate:'कॉर्पोरेट', period_monthly:'मासिक', period_quarterly:'3 महीने', period_semi:'6 महीने', period_annual:'वार्षिक', getProIndividual:'Pro व्यक्तिगत खरीदें', getTeam:'टीम प्लान खरीदें', getBusiness:'बिजनेस प्लान खरीदें', getEnterprise:'एंटरप्राइज़ प्लान खरीदें',
     customCol:'कॉलम नाम दर्ज करें...', customColPh:'जैसे: SalesAmount, OrderDate...',
     statusSuccess:'सफल', errorLabel:'त्रुटि', backendMode:'स्थानीय Python इंजन द्वारा संसाधित', simMode:'डेमो मोड — वास्तविक प्रोसेसिंग के लिए बैकएंड शुरू करें', chartType:'प्रकार', dataPoints:'डेटा बिंदु', chartReady:'चार्ट डेटा तैयार है',
-    betaTip:'बीटा संस्करण। कृपया पाई गई किसी भी त्रुटि की सूचना दें।', installSteps:'इंस्टॉलेशन चरण',
+    installSteps:'इंस्टॉलेशन चरण',
     deviceTamperMsg:'सुरक्षा कोड से छेड़छाड़ की गई या हार्डवेयर ID नहीं मिली। ऐड-इन लॉक है।', deviceTamperTitle:'सुरक्षा चेतावनी', enterLicense:'लाइसेंस कुंजी दर्ज करें', expiredMsg:'आपका लाइसेंस समाप्त हो गया है। जारी रखने के लिए कृपया नवीनीकरण करें।', expiredTitle:'लाइसेंस समाप्त', keyErrorTitle:'अमान्य लाइसेंस कुंजी', rateLimitMsg:'बहुत अधिक असफल प्रयास। दोबारा प्रयास करने से पहले 1 घंटा प्रतीक्षा करें।', rateLimitTitle:'बहुत अधिक प्रयास', renewNow:'अभी नवीनीकरण करें', revokedMsg:'यह लाइसेंस रद्द कर दिया गया है। सहायता से संपर्क करें।', revokedTitle:'लाइसेंस रद्द', serverErrorMsg:'एक अप्रत्याशित त्रुटि हुई। कृपया पुनः प्रयास करें।', serverErrorTitle:'सर्वर त्रुटि', suspendedMsg:'यह लाइसेंस अस्थायी रूप से निलंबित है। सहायता से संपर्क करें।', suspendedTitle:'लाइसेंस निलंबित', timeoutMsg:'Swak Data Tools सर्वर से कनेक्ट नहीं हो सका। कृपया अपना कनेक्शन जाँचें और पुनः प्रयास करें।', timeoutTitle:'कनेक्शन टाइमआउट', keyErrorMsg:'आपके द्वारा दर्ज की गई लाइसेंस कुंजी मान्य नहीं है। कृपया जाँचें और पुनः प्रयास करें।', keyNotFoundMsg:'इस डिवाइस पर सहेजा गया लाइसेंस नहीं मिला। कृपया अपनी लाइसेंस कुंजी फिर से दर्ज करें।', quotaExceededTitle:'AI कोटा समाप्त', quotaExceededMsg:'मासिक AI टोकन समाप्त हो गए हैं।', quotaUsage:'उपयोग', quotaExceededBtn:'और टोकन खरीदें', upgradeRequired:'इस टूल का उपयोग करने के लिए Pro में अपग्रेड करें।',
     toastProActivated:'✓ Pro सक्रिय! {TOOLS} टूल्स अनलॉक हो गए।', toastProSim:'✓ Pro सक्रिय! (पूर्वावलोकन सिमुलेशन)', toastInvalidKey:'अमान्य लाइसेंस कुंजी प्रारूप', toastRequiresPro:'Pro की आवश्यकता है', results:'परिणाम', searchFound:'खोज परिणाम, {n} मिले', tryLabel:'आज़माएं: sort, mean, cluster, pca, fill…', noResultsFor:'"{q}" के लिए कोई परिणाम नहीं मिला', notFound:'नहीं मिला', proAllTools:'सभी {TOOLS} टूल्स', proLangs:'9 भाषाएं + RTL', proPriority:'प्राथमिकता समर्थन', proValidation:'इंटरनेट-सत्यापित लाइसेंस', corpAllTools:'✓ सभी {TOOLS} टूल्स', corpLangs:'✓ 9 भाषाएं + RTL', corpPriority:'✓ प्राथमिकता समर्थन', seatLabel:'उपयोगकर्ता', planIndividual:'प्रो व्यक्तिगत', planTeam:'टीम', planBusiness:'व्यवसाय', planEnterprise:'एंटरप्राइज़', badgeTeam:'टीम', badgeBusiness:'बिजनेस', badgeEnterprise:'एंटरप्राइज़', usersLabel:'उपयोगकर्ता', freeToolsLabel:'मुफ्त टूल्स', freeIncludesBasic:'सफाई, सॉर्ट, फ़िल्टर, पिवट, ट्रांसपोज़', mlSuiteLabel:'ML सूट ({n} मॉडल)', statsSuiteLabel:'सांख्यिकी सूट ({n} टूल्स)', aiInsightsSuiteLabel:'AI अंतर्दृष्टि ({n} टूल्स)', allToolsLabel:'सभी {n} टूल्स अनलॉक', allToolsUnlocked:'सभी {TOOLS} टूल्स अनलॉक', nineUILangs:'9 UI भाषाएं', standardSupport:'मानक समर्थन', results:'परिणाम', toastUpgradeLink:'अपग्रेड ',
     tier_clean:'डेटा सफाई', tier_filter:'फ़िल्टर & सॉर्ट', tier_transform:'रूपांतरण', tier_stats:'सांख्यिकी', tier_ml:'मशीन लर्निंग', tier_viz:'विज़ुअलाइज़ेशन', tier_ai:'AI अंतर्दृष्टि', tier_import:'डेटा आयात', tier_export:'डेटा निर्यात', tier_profiling:'डेटा प्रोफाइलिंग', tier_productivity:'उत्पादकता', tier_dataeng:'डेटा इंजीनियरिंग',
@@ -1290,7 +1290,7 @@ var I18N = {
     aiAnalysis:'AI विश्लेषण', writtenExcel:'Excel में लिखा गया', completed:'पूर्ण',
     noResults:'कोई परिणाम नहीं', trySearch:'आज़माएं: sort, mean, cluster...',
     searchResults:'खोज परिणाम', found:'मिले',
-    navigate:'↑↓ नेविगेट', version:'v', open:'↵ खोलें', esc:'Esc साफ',
+    navigate:'↑↓ नेविगेट', version:'संस्करण', open:'↵ खोलें', esc:'Esc साफ',
     reqCols:'* आवश्यक कॉलम चुनें',
     processing:'प्रसंस्करण', rows:'पंक्तियाँ',
     monthly:'Pro मासिक', quarterly:'Pro 3 माह',
@@ -3965,12 +3965,6 @@ function _paramsNote(toolId){
   } catch (e) { return ''; }
 }
 
-// ── "BETA" badge on the language switcher (shown in every language) ──
-function langBeta(){
-  return `<span aria-hidden="true" style="position:absolute;top:-7px;${isRTL() ? 'left' : 'right'}:-5px;padding:0 4px;height:11px;line-height:10px;font-size:7px;font-weight:700;letter-spacing:.09em;color:${C().accent};background:${C().bg};border:1px solid ${C().accentDim};border-radius:6px;pointer-events:none;font-family:inherit">BETA</span>`;
-}
-function langBetaTip(){ return t('betaTip'); }
-
 // ── HELPERS ──
 function hl(text,q){
   if(!q)return text;
@@ -4143,7 +4137,7 @@ function renderStartup(){
       </div>
       <div style="font-size:12px;color:${startupStatus==='connecting'?'#ffffff':colors[startupStatus]};font-weight:600">${msgs[startupStatus]}</div>
     </div>
-    <div style="position:absolute;bottom:14px;font-size:10px;color:${C().text4}">Version ${APP_VERSION||'1'}</div>
+    <div style="position:absolute;bottom:14px;font-size:10px;color:${C().text4}">${t('version')} ${APP_VERSION}</div>
   </div>`;
 }
 
@@ -4189,12 +4183,12 @@ function renderOnboarding(){
   <div style="padding:10px 14px;border-bottom:1px solid ${C().border};display:flex;align-items:center;gap:8px;flex-shrink:0;background:${C().bg2}">
     <div style="width:28px;height:28px;background:linear-gradient(135deg,#4ADE80,#22C55E);border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:900;color:#fff;flex-shrink:0">S</div>
     <div style="flex:1">
-      <div style="font-size:13px;font-weight:800;color:${C().text}">Swak <span style="font-size:9px;font-weight:400;color:${C().text4}">v${APP_VERSION}</span></div>
-      <div style="font-size:9px;color:${C().text4};letter-spacing:.08em">Data Tools</div>
+      <div style="font-size:13px;font-weight:800;color:${C().text}">Swak</div>
+      <div style="font-size:9px;color:${C().text4};letter-spacing:.08em">Data Tools <span style="display:inline-block;margin-inline-start:4px;padding:1px 7px;border-radius:999px;background:#FACC15;color:#422006;font-size:9px;font-weight:700;line-height:13px;letter-spacing:0;text-transform:none">Beta</span></div>
     </div>
     <!-- Theme + Lang compact -->
     <button onclick="toggleThemeInline()" style="background:none;border:1px solid ${C().border};border-radius:4px;color:${C().text3};cursor:pointer;font-size:11px;padding:2px 5px;flex-shrink:0">${isDark?'☀':'🌙'}</button>
-    <span title="${langBetaTip()}" style="position:relative;display:inline-flex;flex-shrink:0"><select onchange="changeLang(this.value)" style="font-size:10px;background:${C().bg2};border:1px solid ${C().border};border-radius:4px;color:${C().text3};padding:2px 4px;cursor:pointer;flex-shrink:0">
+    <select onchange="changeLang(this.value)" style="font-size:10px;background:${C().bg2};border:1px solid ${C().border};border-radius:4px;color:${C().text3};padding:2px 4px;cursor:pointer;flex-shrink:0">
       <option value="en"${lang==='en'?' selected':''}>EN</option>
       <option value="fa"${lang==='fa'?' selected':''}>فا</option>
       <option value="ar"${lang==='ar'?' selected':''}>عر</option>
@@ -4204,7 +4198,7 @@ function renderOnboarding(){
       <option value="zh"${lang==='zh'?' selected':''}>中</option>
       <option value="ru"${lang==='ru'?' selected':''}>RU</option>
       <option value="hi"${lang==='hi'?' selected':''}>HI</option>
-    </select>${langBeta()}</span>
+    </select>
   </div>
 
   <!-- CONTENT -->
@@ -4322,7 +4316,7 @@ function renderOnboarding(){
 
   <!-- FOOTER -->
   <div style="padding:6px 14px 8px;border-top:1px solid ${C().border};background:${C().bg2};text-align:center;flex-shrink:0">
-    <div style="font-size:10px;color:${C().text4}">Swak Data Tools ${(t('version')||'v')}${lang==='fa'?' '+APP_VERSION:lang==='ar'?' '+APP_VERSION:APP_VERSION} · <a href="https://swaksoft.com" style="color:${C().text4};text-decoration:none">swaksoft.com</a> · <a href="https://swaksoft.com/support" style="color:${C().text4};text-decoration:none">${t('support')||'Support'}</a></div>
+    <div style="font-size:10px;color:${C().text4}">Swak Data Tools · ${t('version')} ${APP_VERSION} · <a href="https://swaksoft.com" style="color:${C().text4};text-decoration:none">swaksoft.com</a> · <a href="https://swaksoft.com/support" style="color:${C().text4};text-decoration:none">${t('support')||'Support'}</a></div>
   </div>
 </div>`;
 }
@@ -4340,9 +4334,9 @@ function renderKeyInput(){
     <!-- KEY INPUT HEADER -->
     <div style="padding:10px 14px;border-bottom:1px solid ${C().border};background:${C().bg2};display:flex;align-items:center;gap:8px;flex-shrink:0">
       <div style="width:28px;height:28px;background:linear-gradient(135deg,#4ADE80,#22C55E);border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:900;color:#fff">S</div>
-      <div style="flex:1;min-width:0;overflow:hidden"><div style="font-size:13px;font-weight:800;color:${C().text};white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Swak <span style="font-size:9px;font-weight:400;color:${C().text4}">v${APP_VERSION}</span></div><div style="font-size:9px;color:${C().text4};letter-spacing:.03em;white-space:nowrap">Data Tools</div></div>
+      <div style="flex:1;min-width:0;overflow:hidden"><div style="font-size:13px;font-weight:800;color:${C().text};white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Swak</div><div style="font-size:9px;color:${C().text4};letter-spacing:.03em;white-space:nowrap">Data Tools <span style="display:inline-block;margin-inline-start:4px;padding:1px 7px;border-radius:999px;background:#FACC15;color:#422006;font-size:9px;font-weight:700;line-height:13px;letter-spacing:0;text-transform:none">Beta</span></div></div>
       <button onclick="toggleThemeInline()" style="background:none;border:1px solid ${C().border};border-radius:4px;color:${C().text3};cursor:pointer;font-size:11px;padding:2px 5px;flex-shrink:0">${isDark?'☀':'🌙'}</button>
-      <span title="${langBetaTip()}" style="position:relative;display:inline-flex;flex-shrink:0"><select onchange="changeLang(this.value)" style="font-size:10px;background:${C().bg2};border:1px solid ${C().border};border-radius:4px;color:${C().text3};padding:2px 3px;cursor:pointer;flex-shrink:0">
+      <select onchange="changeLang(this.value)" style="font-size:10px;background:${C().bg2};border:1px solid ${C().border};border-radius:4px;color:${C().text3};padding:2px 3px;cursor:pointer;flex-shrink:0">
         <option value="en"${lang==='en'?' selected':''}>EN</option>
         <option value="fa"${lang==='fa'?' selected':''}>فا</option>
         <option value="ar"${lang==='ar'?' selected':''}>عر</option>
@@ -4352,7 +4346,7 @@ function renderKeyInput(){
         <option value="zh"${lang==='zh'?' selected':''}>中</option>
         <option value="ru"${lang==='ru'?' selected':''}>RU</option>
         <option value="hi"${lang==='hi'?' selected':''}>HI</option>
-      </select>${langBeta()}</span>
+      </select>
     </div>
     <!-- BACK BUTTON BAR -->
     ${(window._keyPrevScreen&&window._keyPrevScreen!=='keyinput')?`<div style="padding:6px 14px;background:${C().bg};border-bottom:1px solid ${C().border};flex-shrink:0">
@@ -4547,25 +4541,6 @@ function renderToolPanel(tierId, toolId, isPro) {
   </div>`;
 }
 
-// Build a preview table from backend result (headers + rows)
-function _buildPreviewFromBackend(res) {
-  if (!res) return null;
-  // If backend returned a summary with stats only, no table preview
-  if (!res.headers && !res.rows) return null;
-  const hdrs = res.headers || [];
-  const rows = (res.rows || []).slice(0, 8); // max 8 preview rows
-  if (!hdrs.length) return null;
-  const preview = [hdrs, ...rows.map(r=>
-    hdrs.map((_,i) => {
-      const v = r[i];
-      if (v === null || v === undefined) return '-';
-      if (typeof v === 'number') return Number.isInteger(v) ? v : parseFloat(v.toFixed(4));
-      return String(v).substring(0, 40);
-    })
-  )];
-  return preview;
-}
-
 function renderResultPanel(tierId, toolId, isPro) {
   const isRtl=isRTL();
   const tier = TIERS.find(t=>t.id===tierId);
@@ -4578,7 +4553,6 @@ function renderResultPanel(tierId, toolId, isPro) {
     ? {
         title:   _backendRes.title   || _simRes.title,
         stats:   _backendRes.stats   || [],
-        preview: _buildPreviewFromBackend(_backendRes),
         note:    _backendRes.note    || _paramsNote(toolId),
         chart:   _backendRes.chart   || null,
       }
@@ -4607,20 +4581,6 @@ function renderResultPanel(tierId, toolId, isPro) {
         <span style="font-size:11px;color:${C().text3}">${trResult(k)}</span>
         <span style="font-size:11px;font-weight:600;color:${C().text2};text-align:right">${trResult(v)}</span>
       </div>`).join('')}
-    </div>`:''}
-
-    <!-- Preview Table -->
-    ${result.preview?`
-    <div style="background:${C().bg2};border-radius:8px;border:1px solid ${C().border};overflow:hidden">
-      <div style="padding:7px 12px;border-bottom:1px solid ${C().border};font-size:10px;font-weight:600;color:${C().text3}">${t('preview')||'Preview'}</div>
-      <div style="overflow-x:auto">
-        <table style="width:100%;border-collapse:collapse;font-size:10px">
-          ${result.preview.map((row,ri)=>`
-          <tr style="background:${ri===0?C().bg3:'transparent'}">
-            ${row.map(cell=>`<td style="padding:5px 10px;color:${ri===0?C().text3:C().text2};font-weight:${ri===0?600:400};border-bottom:1px solid ${C().border}22;white-space:nowrap">${cell}</td>`).join('')}
-          </tr>`).join('')}
-        </table>
-      </div>
     </div>`:''}
 
     <!-- AI Text -->
@@ -4694,11 +4654,11 @@ function renderApp(isPro){
       
       <div style="width:28px;height:28px;background:linear-gradient(135deg,#4ADE80,#22C55E);border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:900;color:#fff;flex-shrink:0">S</div>
       <div style="flex:1;line-height:1.15;min-width:0">
-        <div style="font-size:13px;font-weight:800;color:${C().text};white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Swak <span style="font-size:9px;color:${C().text4};font-weight:400">v${APP_VERSION}</span></div>
-        <div style="font-size:9px;color:${C().text4};letter-spacing:.04em">Data Tools</div>
+        <div style="font-size:13px;font-weight:800;color:${C().text};white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Swak</div>
+        <div style="font-size:9px;color:${C().text4};letter-spacing:.04em">Data Tools <span style="display:inline-block;margin-inline-start:4px;padding:1px 7px;border-radius:999px;background:#FACC15;color:#422006;font-size:9px;font-weight:700;line-height:13px;letter-spacing:0;text-transform:none">Beta</span></div>
       </div>
       <button onclick="toggleThemeInline()" style="background:none;border:1px solid ${C().border};border-radius:4px;color:${C().text3};cursor:pointer;font-size:12px;padding:2px 5px;flex-shrink:0">${isDark?'☀':'🌙'}</button>
-      <span title="${langBetaTip()}" style="position:relative;display:inline-flex;flex-shrink:0"><select onchange="changeLang(this.value)" style="font-size:10px;background:${C().bg2};border:1px solid ${C().border};border-radius:4px;color:${C().text3};padding:2px 3px;cursor:pointer;flex-shrink:0">
+      <select onchange="changeLang(this.value)" style="font-size:10px;background:${C().bg2};border:1px solid ${C().border};border-radius:4px;color:${C().text3};padding:2px 3px;cursor:pointer;flex-shrink:0">
         <option value="en"${lang==='en'?' selected':''}>EN</option>
         <option value="fa"${lang==='fa'?' selected':''}>فا</option>
         <option value="ar"${lang==='ar'?' selected':''}>عر</option>
@@ -4708,8 +4668,8 @@ function renderApp(isPro){
         <option value="zh"${lang==='zh'?' selected':''}>中</option>
         <option value="ru"${lang==='ru'?' selected':''}>RU</option>
         <option value="hi"${lang==='hi'?' selected':''}>HI</option>
-      </select>${langBeta()}</span>
-      <button onclick="showInbox=true;rf(currentScreen==='app-pro')" title="Inbox" style="background:none;border:1px solid ${C().border};border-radius:4px;color:${C().text3};cursor:pointer;font-size:14px;padding:2px 5px;flex-shrink:0;position:relative;align-self:center">
+      </select>
+      <button onclick="showInbox=true;rf(currentScreen==='app-pro')" title="${t('inbox')}" style="background:none;border:1px solid ${C().border};border-radius:4px;color:${C().text3};cursor:pointer;font-size:14px;padding:2px 5px;flex-shrink:0;position:relative;align-self:center">
         ✉${(()=>{const uc=unreadCount();if(!uc)return '';const ff=lang==='fa'?"'BKoodak','Vazirmatn',sans-serif":lang==='ar'?"'Vazirmatn','Tahoma',sans-serif":'inherit';const fs=lang==='fa'||lang==='ar'?'12':'11';return `<span style="position:absolute;top:-8px;${isRtl?'left:-8px':'right:-8px'};background:#c00;color:#fff;font-size:${fs}px;font-weight:900;font-family:${ff};padding:1px 5px;border-radius:10px;min-width:18px;text-align:center;line-height:1.6;box-shadow:0 1px 4px #0006;white-space:nowrap">${uc>9?toLocalDigits('9')+'+':toLocalDigits(uc)}</span>`;})()}
       </button>
 <!-- lang switcher in global bar -->
@@ -4759,7 +4719,7 @@ function renderApp(isPro){
       <button onclick="show('keyinput')" style="padding:4px 8px;background:${C().bg2};border:1px solid ${C().border};border-radius:4px;color:${C().text4};font-size:10px;cursor:pointer;font-family:inherit">${t('changeLicense')||'Change License'}</button>
     </div>`}
     <div style="padding:4px 14px 6px;display:flex;justify-content:space-between;align-items:center">
-      <span style="font-size:10px;color:${C().text4}">v${APP_VERSION} · <a href="https://swaksoft.com" style="color:${C().text4};text-decoration:none">swaksoft.com</a></span>
+      <span style="font-size:10px;color:${C().text4}">${t('version')} ${APP_VERSION} · <a href="https://swaksoft.com" style="color:${C().text4};text-decoration:none">swaksoft.com</a></span>
       <button onclick="showShareMenu()" style="background:none;border:1px solid ${C().border};border-radius:4px;padding:2px 6px;color:${C().text4};font-size:10px;cursor:pointer;font-family:inherit">${t('share')||'Share'}</button>
     </div>
   </div>
@@ -4857,14 +4817,14 @@ function renderUpdateModal(){
         <div style="width:32px;height:32px;background:linear-gradient(135deg,#F59E0B,#D97706);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:16px">⚡</div>
         <div>
           <div style="font-size:13px;font-weight:800;color:${C().text}">Update Available</div>
-          <div style="font-size:10px;color:#F59E0B">v${APP_VERSION} v1.7.0</div>
+          <div style="font-size:10px;color:#F59E0B">v${APP_VERSION} → v${updateInfo?.version||''}</div>
         </div>
       </div>
       <div style="font-size:11px;color:${C().text3};margin-bottom:14px;padding:10px;background:${isDark?'#1C1700':'#FFF8C5'};border-radius:6px;border:1px solid #F59E0B33">
         ⚠ ${t('updateRequired')||'A required update is available. The app will be locked until you update.'}
       </div>
-      <div style="font-size:11px;font-weight:700;color:${C().text};margin-bottom:8px">What\'s new in v1.7.0:</div>
-      ${['✓ Natural Language Query (ask in plain text)','✓ 8 new ML tools added','✓ Excel chart generation','✓ Performance 3× faster','✓ Bug fixes'].map(c=>`<div style="font-size:11px;color:${C().text2};padding:3px 0;border-bottom:1px solid ${C().border}22">${c}</div>`).join('')}
+      <div style="font-size:11px;font-weight:700;color:${C().text};margin-bottom:8px">What\'s new in v${updateInfo?.version||''}:</div>
+      ${(updateInfo?.changelog||[]).map(c=>`<div style="font-size:11px;color:${C().text2};padding:3px 0;border-bottom:1px solid ${C().border}22">${c}</div>`).join('')}
       <div style="margin-top:14px">
         <button onclick="alert('Redirecting to update page...')" style="width:100%;padding:10px;background:linear-gradient(135deg,#F59E0B,#D97706);border:none;border-radius:6px;color:#fff;font-weight:800;font-size:12px;cursor:pointer;font-family:inherit">⬇ ${t('updateNow')||'Update Now'}</button>
         <div style="font-size:10px;color:${C().text4};text-align:center;margin-top:6px">${t('updateForced')||'This update is required to continue using Swak.'}</div>
