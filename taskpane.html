@@ -3991,6 +3991,18 @@ function freeBadge(forceHide){
 // ── TOOL PARAM STATE ──
 let paramValues = {};
 
+// Column names of the active sheet (demo names only outside Excel)
+let SHEET_COLS = typeof Excel === 'undefined' ? DEMO_COLS : [];
+const _escAttr = v => String(v).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
+async function loadSheetCols(isPro) {
+  if (typeof Excel === 'undefined') return;
+  try {
+    const {headers} = await _excelReadSheet();
+    SHEET_COLS = headers.filter(h => h !== '');
+  } catch(e) { SHEET_COLS = []; console.warn('SWAK: could not read columns', e); }
+  if (activeToolPanel && !showResult) rf(isPro);
+}
+
 function initParams(toolId) {
   const params = TOOL_PARAMS[toolId] || [];
   paramValues = {};
@@ -4014,7 +4026,7 @@ function setParam(key, val) {
 
 function canRunTool(toolId) {
   const params = TOOL_PARAMS[toolId] || [];
-  return params.filter(p => p.required).every(p => paramValues[p.key]);
+  return params.filter(p => p.required).every(p => paramValues[p.key] && paramValues[p.key] !== '__custom__');
 }
 
 // ── SCREENS ──
@@ -4507,12 +4519,12 @@ function renderToolPanel(tierId, toolId, isPro) {
           <select id="sel_${p.key}" onchange="handleColSelect('${p.key}',this.value,${isPro})"
             style="width:100%;background:${C().bg2};border:1px solid ${paramValues[p.key]&&paramValues[p.key]!=='__custom__'?C().border2:(p.required?'#F8711833':C().border)};border-radius:5px;color:${paramValues[p.key]?C().text2:C().text4};font-size:12px;padding:7px 10px;cursor:pointer;font-family:inherit;margin-bottom:4px">
             <option value="">${t('selectCol')||'- Select column -'}</option>
-            ${DEMO_COLS.map(c=>`<option value="${c}"${paramValues[p.key]===c?' selected':''}>${c}</option>`).join('')}
-            <option value="__custom__" ${paramValues[p.key]==='__custom__'||(!DEMO_COLS.includes(paramValues[p.key])&&paramValues[p.key])?'selected':''}>${t('customCol')||'Enter column name...'}</option>
+            ${SHEET_COLS.map(c=>`<option value="${_escAttr(c)}"${paramValues[p.key]===c?' selected':''}>${_escAttr(c)}</option>`).join('')}
+            <option value="__custom__" ${paramValues[p.key]==='__custom__'||(!SHEET_COLS.includes(paramValues[p.key])&&paramValues[p.key])?'selected':''}>${t('customCol')||'Enter column name...'}</option>
           </select>
-          ${(paramValues[p.key]==='__custom__'||(!DEMO_COLS.includes(paramValues[p.key])&&paramValues[p.key]))?`
+          ${(paramValues[p.key]==='__custom__'||(!SHEET_COLS.includes(paramValues[p.key])&&paramValues[p.key]))?`
           <input type="text" 
-            value="${(!DEMO_COLS.includes(paramValues[p.key])&&paramValues[p.key]&&paramValues[p.key]!=='__custom__')?paramValues[p.key]:''}"
+            value="${(!SHEET_COLS.includes(paramValues[p.key])&&paramValues[p.key]&&paramValues[p.key]!=='__custom__')?paramValues[p.key]:''}"
             oninput="setParam('${p.key}',this.value||'__custom__');if(this.value)setParam('${p.key}',this.value)"
             placeholder="${t('customColPh')||'e.g. SalesAmount, OrderDate...'}"
             style="width:100%;background:${C().bg2};border:1px solid ${C().accent}66;border-radius:5px;color:${C().text2};font-size:12px;padding:7px 10px;font-family:inherit"/>
@@ -5755,7 +5767,9 @@ function clickTool(tierId,toolId,isPro,clickedEl){
   showResult=false;
   query='';
   currentScreen=isPro?'app-pro':'app';
+  SHEET_COLS = typeof Excel === 'undefined' ? DEMO_COLS : [];
   rf(isPro);
+  loadSheetCols(isPro);
 }
 
 function closePanel(isPro){
@@ -5898,12 +5912,15 @@ async function _excelAddSheet(name, headers, rows) {
   return new Promise((resolve, reject) => {
     Excel.run(async ctx => {
       try {
-        let ws;
-        try {
-          const ex = ctx.workbook.worksheets.getItem(name);
-          ex.delete(); await ctx.sync();
-        } catch(_){}
-        ws = ctx.workbook.worksheets.add(name);
+        // Never delete an existing sheet: pick a free name instead
+        const sheets = ctx.workbook.worksheets;
+        sheets.load('items/name');
+        await ctx.sync();
+        const taken = sheets.items.map(x=>x.name.toLowerCase());
+        const base  = String(name||'Result').replace(/[\\\/?*\[\]:]/g,' ').slice(0,27);
+        let free = base;
+        for (let i=2; taken.includes(free.toLowerCase()); i++) free = base+' '+i;
+        const ws = sheets.add(free);
         ws.activate();
         const all = [headers,...rows];
         ws.getRangeByIndexes(0,0,all.length,headers.length).values = all;
@@ -5983,8 +6000,13 @@ async function runTool(tierId, toolId, isPro){
 
       if (result.new_sheet && result.new_sheet.headers && result.new_sheet.rows) {
         await _excelAddSheet(result.new_sheet.name, result.new_sheet.headers, result.new_sheet.rows);
-      } else if (result.headers && result.rows) {
-        await _excelWriteResult(result.headers, result.rows);
+      } else if (result.headers && result.headers.length && result.rows) {
+        // Overwrite the sheet only if every original column is still there
+        if (headers.every(h => result.headers.includes(h))) {
+          await _excelWriteResult(result.headers, result.rows);
+        } else {
+          await _excelAddSheet(toolId, result.headers, result.rows);
+        }
       }
 
       // Handle file download (export tools)
